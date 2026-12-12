@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- No indexar en buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#141414">
+  <title>Austral 2.0 · SiempreLab</title>
+  <meta name="description" content="Doce noches en la Carretera Austral. Lo decidimos hoy.">
+  <!-- Vista previa si se manda el link por WhatsApp -->
+  <meta property="og:title" content="Austral 2.0">
+  <meta property="og:description" content="Doce noches en la Carretera Austral. Lo decidimos hoy.">
+  <meta property="og:image" content="https://siemprelab.cl/austral/fotos/carretera-austral-3.jpg">
+  <link rel="icon" href="fotos/icono.png">
+  <link rel="apple-touch-icon" href="fotos/icono.png">
+  <link rel="preload" as="image" href="fotos/portada.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="austral.css?v=1">
+</head>
+<body>
+
+  <!-- Barra de arriba -->
+  <header class="barra arriba">
+    <span class="marca">/ siemprelab, austral 2.0</span>
+    <nav class="avance" id="avance" aria-label="láminas"></nav>
+    <button class="abrir-menu" id="abrir-menu"><span id="contador"></span> menú</button>
+  </header>
+
+  <main id="pres">
+
+    <!-- Portada -->
+    <section class="lamina oscura plena" id="portada" data-nombre="portada">
+      <div class="foto-fondo" id="foto-portada"></div><div class="velo"></div>
+      <div class="contenido abajo">
+        <h1 data-a>Austral<br>2.0</h1>
+        <p class="bajada" data-a>El año pasado llegamos a Cerro Castillo. Este año partimos de ahí para abajo. Hoy decidimos cómo.</p>
+        <div class="pase" data-a>
+          <div class="pase-cuerpo">
+            <div><span>viajerxs</span><b>Jo y Agus</b></div>
+            <div><span>ida</span><b>26 dic</b></div>
+            <div><span>vuelta</span><b>7 ene</b></div>
+            <div><span>faltan</span><b id="cuenta"></b></div>
+          </div>
+          <button class="pase-talon" id="cortar"><span>corta aquí</span><b>embarcar →</b></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lo que ya está -->
+    <section class="lamina clara" id="listo" data-nombre="lo que ya está">
+      <div class="contenido">
+        <h2 data-a>Ya no hay vuelta atrás.</h2>
+        <div class="dos-col" data-a>
+          <article class="tarjeta">
+            <span class="sello listo">reservado</span>
+            <h3>El auto</h3>
+            <p>Subaru Crosstrek AWD automático, o uno de la misma categoría. Salfa Rent.</p>
+            <dl class="datos">
+              <div><dt>retiro</dt><dd>sáb 26 dic, 16:45</dd></div>
+              <div><dt>entrega</dt><dd>jue 7 ene, 12:30</dd></div>
+              <div><dt>dónde</dt><dd>Aeropuerto Balmaceda</dd></div>
+              <div><dt>total</dt><dd>$712.862</dd></div>
+            </dl>
+            <p class="nota">Caben 1 maleta grande y 2 chicas. Nos guardan el auto hasta 2 horas.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="sello" id="sello-vuelos"></span>
+            <h3>Los vuelos</h3>
+            <p>Santiago a Balmaceda, ida y vuelta. Abrir LATAM y anotar las horas acá.</p>
+            <div class="horas">
+              <fieldset><legend>ida, 26 dic</legend><label>sale <input type="time" data-vuelo="idaSale"></label><label>llega <input type="time" data-vuelo="idaLlega"></label></fieldset>
+              <fieldset><legend>vuelta, 7 ene</legend><label>sale <input type="time" data-vuelo="vueltaSale"></label><label>llega <input type="time" data-vuelo="vueltaLlega"></label></fieldset>
+            </div>
+            <p class="nota" id="aviso-vuelos" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lo que cambió -->
+    <section class="lamina clara" id="cambios" data-nombre="lo que cambió">
+      <div class="contenido">
+        <h2 data-a>Tres cosas que no sabíamos.</h2>
+        <ul class="cambios">
+          <li data-a><b><s>14</s> 12 noches</b><p>Con las fechas del auto, el plan largo ya no cabe. Hay que elegir qué dejar.</p></li>
+          <li data-a><b><s>Caminar sobre el Exploradores</s></b><p>CONAF lo cerró de forma definitiva. Todavía hay agencias que lo ofrecen: no lo compremos.</p></li>
+          <li data-a><b><s>Cupo seguro en la barcaza</s></b><p>En Chile Chico, el contrato de la naviera termina el 4 de enero. Desde el 5 solo se puede pedir cupo, sin garantía.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Decisión: ruta -->
+    <section class="lamina oscura" id="ruta" data-nombre="la ruta">
+      <div class="contenido">
+        <div class="ruta-grilla">
+          <div>
+            <h2 data-a>¿Hasta dónde llegamos?</h2>
+            <div class="rutas" id="rutas" data-a></div>
+          </div>
+          <div class="col-mapa" data-a><svg id="mapa" class="mapa" role="img" aria-label="Mapa de la ruta"></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- El viaje, día por día -->
+    <section class="lamina oscura plena" id="viaje" data-nombre="día por día">
+      <div class="foto-fondo" id="viaje-a"></div><div class="foto-fondo" id="viaje-b"></div><div class="velo lateral"></div>
+      <div class="viaje">
+        <div class="viaje-texto" id="viaje-texto" aria-live="polite"></div>
+        <svg id="mapa-viaje" class="mapa chico" role="img" aria-label="Dónde vamos ese día"></svg>
+        <div class="viaje-control">
+          <button class="redondo" id="pausa" aria-label="reproducir"></button>
+          <div class="linea-dias" id="linea-dias"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decisión: actividades, a ciegas -->
+    <section class="lamina clara" id="actividades" data-nombre="qué hacemos">
+      <div class="contenido" id="juego"></div>
+    </section>
+
+    <!-- Decisión: dormir -->
+    <section class="lamina oscura noche-fondo" id="dormir" data-nombre="dónde dormimos">
+      <div class="contenido">
+        <h2 data-a>¿Carpa o techo?</h2>
+        <div class="noches" data-a>
+          <svg class="cerros" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190V118l92-52 58 34 96-82 74 70 64-30 88 62 110-96 70 58 92-40 78 66 104-90 92 74 82-38 100 62v74Z"/></svg>
+          <div class="campamento" id="campamento"></div>
+        </div>
+        <div id="opciones" data-a></div>
+      </div>
+    </section>
+
+    <!-- Decisión: Año Nuevo -->
+    <section class="lamina oscura" id="anio" data-nombre="año nuevo">
+      <div class="contenido">
+        <h2 data-a>¿Dónde nos dan las doce?</h2>
+        <div class="tres-col" id="opciones-anio" data-a></div>
+      </div>
+    </section>
+
+    <!-- Decisiones rápidas -->
+    <section class="lamina clara" id="rapidas" data-nombre="rápidas">
+      <div class="contenido">
+        <h2 data-a>Rápidas. Sin pensarlo mucho.</h2>
+        <div class="rapidas" id="lista-rapidas" data-a></div>
+      </div>
+    </section>
+
+    <!-- Plata -->
+    <section class="lamina clara" id="plata" data-nombre="la plata">
+      <div class="contenido">
+        <div class="plata-grilla">
+          <div data-a>
+            <div class="alterna" id="alterna-plata"></div>
+            <p class="total" id="total"></p>
+            <p class="bajada">Sin los vuelos. Se mueve con lo que vamos eligiendo.</p>
+            <p class="nota" id="nota-plata"></p>
+          </div>
+          <div id="gastos" data-a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lluvia y camino -->
+    <section class="lamina oscura" id="lluvia" data-nombre="si llueve">
+      <canvas id="gotas" aria-hidden="true"></canvas>
+      <div class="contenido">
+        <h2 data-a>Va a llover. Da lo mismo.</h2>
+        <div class="dos-col aire">
+          <div data-a>
+            <h3 class="sub">Si llueve</h3>
+            <ul class="lista">
+              <li><b>Capillas</b> Pasar el kayak al otro día.</li>
+              <li><b>Lagunas Altas</b> Recorrer el valle en auto y ver guanacos.</li>
+              <li><b>Tortel</b> Con lluvia es más Tortel. Impermeable y a las pasarelas.</li>
+              <li><b>Carpa empapada</b> Una noche de techo, sin culpa.</li>
+            </ul>
+          </div>
+          <div data-a>
+            <h3 class="sub">En el camino</h3>
+            <ul class="lista">
+              <li><b>Bencina</b> Llenar en cada estación. En Tortel no hay.</li>
+              <li><b>Ripio</b> Máximo 60, con distancia y luces prendidas.</li>
+              <li><b>Noche</b> No manejamos a oscuras. Hay luz hasta tarde.</li>
+              <li><b>Barcaza Yungay</b> <a href="https://www.ferrypatagonia.com/" target="_blank" rel="noopener">Ver horarios</a> el día antes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué reservar -->
+    <section class="lamina clara" id="reservar" data-nombre="qué reservar">
+      <div class="contenido">
+        <div class="fila" data-a><h2>Reservar en este orden</h2><div class="filtro" data-filtro></div></div>
+        <p class="nota" data-a>Toca el círculo cuando esté listo y el nombre para cambiar quién lo hace.</p>
+        <div class="tareas" id="reservas" data-a></div>
+      </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="lamina clara" id="checklist" data-nombre="checklist">
+      <div class="contenido tope">
+        <div class="mochila-grilla">
+          <div class="mochila" id="mochila" data-a></div>
+          <div>
+            <div class="fila" data-a><h2>Llenar la mochila</h2><div class="filtro" data-filtro></div></div>
+            <div class="pestanas" id="pestanas" data-a></div>
+            <div class="tareas" id="check" data-a></div>
+            <form class="agregar" id="agregar" data-a><input type="text" id="nuevo" placeholder="Agregar algo a esta lista" maxlength="80" aria-label="Agregar algo a esta lista"><button type="submit">agregar</button></form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acta -->
+    <section class="lamina oscura" id="acta" data-nombre="firmar">
+      <div class="contenido">
+        <h2 data-a id="acta-titulo"></h2>
+        <div class="papel" data-a>
+          <div class="acta" id="acta-datos"></div>
+          <div class="firmas" id="firmas"></div>
+          <div class="timbre" id="timbre" aria-hidden="true">austral<b>aprobado</b>26 dic, 7 ene</div>
+        </div>
+        <div class="botones" data-a>
+          <button class="boton acento" id="mandar">mandar las decisiones</button>
+          <button class="boton" id="copiar">copiar para la nota compartida</button>
+        </div>
+        <p class="nota" id="aviso-acta" data-a aria-live="polite">El link abre esto mismo, con todo lo elegido, en el otro teléfono.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra de abajo: anterior, total en vivo, siguiente -->
+  <footer class="barra abajo-fija">
+    <button class="redondo" id="antes" aria-label="lámina anterior">←</button>
+    <button class="marcador" id="marcador" aria-label="ver qué falta por decidir"><span id="vivo-total"></span><i id="vivo-delta" aria-hidden="true"></i><small id="vivo-falta"></small></button>
+    <button class="siguiente" id="despues"><span id="sigue"></span> →</button>
+  </footer>
+
+  <!-- Menú -->
+  <dialog id="menu" aria-label="menú">
+    <div class="fila"><h3>¿A dónde vamos?</h3><button class="redondo" data-cerrar aria-label="cerrar">×</button></div>
+    <div class="menu-lista" id="menu-lista"></div>
+    <div class="menu-extra">
+      <button id="guardar-offline">guardar para usar sin señal</button>
+      <button id="ver-creditos">créditos de las fotos</button>
+      <button id="reiniciar">empezar de cero</button>
+    </div>
+    <p class="nota" id="aviso-menu" aria-live="polite">Lo que eligen queda guardado en este aparato.</p>
+    <div id="creditos" hidden></div>
+  </dialog>
+
+  <!-- Pregunta con dos salidas -->
+  <dialog id="pregunta"><h3 id="pregunta-t"></h3><p id="pregunta-d"></p><div class="botones"><button class="boton acento" value="si" id="pregunta-si"></button><button class="boton" value="no" id="pregunta-no">no, dejar como está</button></div></dialog>
+
+  <canvas id="fiesta" aria-hidden="true"></canvas>
+
+  <script src="fotos.js?v=1"></script>
+  <script src="mapa.js?v=1"></script>
+  <script src="datos.js?v=1"></script>
+  <script src="austral.js?v=1"></script>
+</body>
+</html>
