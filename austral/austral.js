@@ -11,13 +11,15 @@ const NOMBRE = { agus: 'Agus', jo: 'Jo' };
 const VOTO = { si: 'sí', quizas: 'quizás', no: 'no' };
 
 /* ---------- Estado ---------- */
-const vacio = () => ({ ruta: null, noches: {}, anio: null, act: {}, votos: { jo: {}, agus: {} }, rapidas: {}, reservas: {}, check: {}, propios: [], vuelos: {}, firmas: {} });
+const vacio = () => ({ ruta: null, junta: null, rinde: VIAJE.rendimiento, noches: {}, anio: null, act: {}, votos: { jo: {}, agus: {} }, rapidas: {}, reservas: {}, check: {}, propios: [], firmas: {} });
 
 /* Arma un estado válido a partir de lo guardado o de un link: solo pasa lo que reconoce */
 function limpiar(x) {
   const e = vacio(), o = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
   x = o(x);
   if (Object.hasOwn(RUTAS, x.ruta)) e.ruta = x.ruta;
+  if (JUNTA.some(j => j.id === x.junta)) e.junta = x.junta;
+  if (Number.isInteger(x.rinde) && x.rinde >= 9 && x.rinde <= 14) e.rinde = x.rinde;
   if (ANIO.some(a => a.id === x.anio)) e.anio = x.anio;
   Object.entries(o(x.noches)).forEach(([k, v]) => { const b = BASES[k.split('-')[0]]; if (/^[a-z]+-\d{4}-\d\d-\d\d$/.test(k) && b && b.op[v]) e.noches[k] = v; });
   ACTIVIDADES.forEach(({ id }) => {
@@ -30,7 +32,6 @@ function limpiar(x) {
     v = o(v); e[g][k] = { ok: v.ok === true }; if (QUIEN[v.q]) e[g][k].q = v.q;
   }));
   if (Array.isArray(x.propios)) e.propios = x.propios.slice(0, 80).map(o).filter(p => /^p\d+$/.test(p.id) && CHECK.some(c => c.id === p.tab) && typeof p.t === 'string').map(p => ({ id: p.id, tab: p.tab, t: p.t.slice(0, 80), q: QUIEN[p.q] ? p.q : 'ambos' }));
-  ['idaSale', 'idaLlega', 'vueltaSale', 'vueltaLlega'].forEach(k => { const v = o(x.vuelos)[k]; if (/^\d\d:\d\d$/.test(v)) e.vuelos[k] = v; });
   ['jo', 'agus'].forEach(q => { if (o(x.firmas)[q] === true) e.firmas[q] = true; });
   return e;
 }
@@ -54,9 +55,14 @@ const plural = (n, u, v) => `${n} ${n === 1 ? u : v}`;
 
 const rutaId = () => E.ruta || 'a';
 const ruta = () => RUTAS[rutaId()];
+/* Juntarse o no cambia los días: cada ruta entrega los que corresponden */
+const juntaId = () => E.junta || JUNTA.find(j => j.sug).id;
+Object.values(RUTAS).forEach(r => Object.defineProperty(r, 'dias', { get: () => r.planes[juntaId()] }));
 const kms = r => r.dias.reduce((s, d) => s + d.km, 0);
-const horas = r => Math.round(r.dias.reduce((s, d) => { const m = /(\d+) h(?: (\d+))?/.exec(d.h); return s + (m ? +m[1] + (+m[2] || 0) / 60 : 0); }, 0));
-const actividades = () => ACTIVIDADES.filter(a => a.r.includes(rutaId()));
+const enHoras = t => { const h = /(\d+) h(?: (\d+))?/.exec(t), m = /^(\d+) min/.exec(t); return h ? +h[1] + (+h[2] || 0) / 60 : m ? +m[1] / 60 : 0; };
+const horas = r => Math.round(r.dias.reduce((s, d) => s + enHoras(d.h), 0));
+/* Solo las actividades que caben de verdad en esta ruta */
+const actividades = () => ACTIVIDADES.filter(a => a.r.includes(rutaId()) && !(a.sin || '').split(' ').includes(rutaId() + juntaId()));
 
 /* Junta noches seguidas en el mismo lugar: cada grupo es una decisión */
 function paradas(r = ruta()) {
@@ -69,23 +75,26 @@ function paradas(r = ruta()) {
   });
   return res;
 }
-const anioElegido = () => ANIO.find(a => a.id === E.anio) || ANIO.find(a => a.sug);
+const anios = () => ANIO.filter(a => a.j.split(' ').includes(juntaId()));
+const anioListo = () => anios().some(a => a.id === E.anio);
+const anioElegido = () => anios().find(a => a.id === E.anio) || anios().find(a => a.sug);
 /* Opción que vale para una parada: la elegida o, si falta, la sugerida */
 function opcionDe(p) {
-  if (p.base === 'anio') return { ...anioElegido(), decidida: !!E.anio };
+  if (p.base === 'anio') return { ...anioElegido(), decidida: anioListo() };
   const ops = BASES[p.base].op, i = E.noches[p.id];
   return { ...(ops[i] || ops.find(o => o.sug)), decidida: ops[i] !== undefined };
 }
-const rango = p => fecha(p.fechas[0]) + (p.fechas.length > 1 ? ' y ' + fecha(p.fechas[p.fechas.length - 1]) : '');
+const rango = p => fecha(p.fechas[0]) + (p.fechas.length > 1 ? (p.fechas.length > 2 ? ' a ' : ' y ') + fecha(p.fechas[p.fechas.length - 1]) : '');
 const nombreParada = p => (p.base === 'anio' ? 'Año Nuevo' : BASES[p.base].lugar);
 
 /* Lo que falta por decidir: alimenta el menú, la barra de abajo y el acta */
 function decisiones() {
   return [
+    { lam: 'junta', n: 'Juntarse en Año Nuevo', ok: !!E.junta },
     { lam: 'ruta', n: 'La ruta', ok: !!E.ruta },
     { lam: 'actividades', n: 'Qué hacemos', ok: actividades().every(a => E.act[a.id]) },
     ...paradas().filter(p => p.base !== 'anio').map(p => ({ lam: 'dormir', parada: p.id, n: 'Dormir en ' + nombreParada(p) + ', ' + fecha(p.fechas[0]), ok: opcionDe(p).decidida })),
-    { lam: 'anio', n: 'Año Nuevo', ok: !!E.anio },
+    { lam: 'anio', n: 'Dónde dormir el 31', ok: anioListo() },
     ...RAPIDAS.map(r => ({ lam: 'rapidas', n: r.q.replace(/[¿?]/g, ''), ok: !!E.rapidas[r.id] }))
   ];
 }
@@ -104,7 +113,9 @@ function crearMapa(svg, r, chico) {
   s += Object.entries(GEO.tramos).filter(([k]) => !['YU_RB', 'CH_IB'].includes(k)).map(([, t]) => `<path class="camino" d="${linea(t)}"/>`).join('');
   s += agua.map(k => `<path class="agua" d="${linea(GEO.tramos[k])}"/>`).join('');
   s += r.dias.map((d, i) => (d.camino ? `<path class="hecho" data-d="${i}" d="${linea(puntosDe(d.camino))}"/>` : '')).join('');
-  s += r.puntos.map(k => {
+  /* Suma los lugares donde se duerme, por si la junta cambió el camino */
+  const puntos = [...new Set([...r.puntos, ...r.dias.map(d => (d.base === 'anio' ? null : PUNTO_BASE[d.base])).filter(Boolean)])];
+  s += puntos.map(k => {
     const [la, lo, n, lado] = PUNTOS[k], x = X(lo), y = Y(la);
     if (chico) return `<circle cx="${x}" cy="${y}" r="5"/>`;
     const t = lado === 'izq' ? [x - 11, y + 4, 'end'] : lado === 'arriba' ? [x, y - 12, 'middle'] : [x + 11, y + 4, 'start'];
@@ -154,7 +165,7 @@ function crearMapa(svg, r, chico) {
     dia(i) {
       correr(i, i, 2000);
       if (!aca) return;
-      const [la, lo, n] = PUNTOS[PUNTO_BASE[r.dias[i].base] || 'BBA'], x = X(lo), der = x < MAPA.W / 2;
+      const [la, lo, n] = PUNTOS[r.dias[i].base === 'anio' && juntaId() === '31' ? 'T' : PUNTO_BASE[r.dias[i].base] || 'BBA'], x = X(lo), der = x < MAPA.W / 2;
       aca.textContent = n; aca.setAttribute('x', x + (der ? 24 : -24)); aca.setAttribute('y', Y(la) + 9); aca.setAttribute('text-anchor', der ? 'start' : 'end');
     }
   };
@@ -180,10 +191,16 @@ function verRuta(id) { if (id === mirandoRuta) return; mirandoRuta = id; mapaGra
 const DURA = 5200;
 let dia = 0, reloj = null, capa = 0, rutaViaje = null;
 function armarViaje() {
-  if (rutaViaje === rutaId()) return;
-  rutaViaje = rutaId(); dia = 0;
+  if (rutaViaje === rutaId() + juntaId()) return;
+  rutaViaje = rutaId() + juntaId(); dia = 0;
   mapaChico = crearMapa($('#mapa-viaje'), ruta(), true);
   $('#linea-dias').innerHTML = ruta().dias.map((d, i) => `<button data-dia="${i}" aria-label="día ${i + 1}, ${fecha(d.f)}, ${esc(d.t)}">${numero(d.f)}</button>`).join('');
+}
+/* Cómo se reparte el día: auto, paseo y lo que queda libre */
+function jornada(d) {
+  const luz = d.luz || 15, auto = enHoras(d.h), libre = Math.max(0, luz - auto - d.v), n = x => `${x < 1 && x ? Math.round(x * 60) + ' min' : miles(Math.floor(x)) + ' h' + (x % 1 >= .2 ? ' ' + String(Math.round(x % 1 * 60)).padStart(2, '0') : '')}`;
+  const p = [['auto', auto, d.km ? `${n(auto)} de auto, ${d.km} km${d.mas ? ' y ' + d.mas : ''}` : ''], ['paseo', d.v, d.v ? `${n(d.v)} de paseo` : ''], ['libre', libre, `${n(libre)} libres`]].filter(x => x[1] > 0 && x[2]);
+  return `<div class="jornada"><i aria-hidden="true">${p.map(([c, v]) => `<em class="${c}" style="flex:${v}"></em>`).join('')}</i><div>${p.map(([c, , t]) => `<span class="${c}">${t}</span>`).join('')}</div></div>`;
 }
 function verDia(i) {
   const ds = ruta().dias, d = ds[dia = Math.max(0, Math.min(ds.length - 1, i))];
@@ -192,7 +209,7 @@ function verDia(i) {
   capas[capa].style.backgroundImage = `url(${foto(d.foto)})`;
   capas[capa].classList.add('ver'); capas[1 - capa].classList.remove('ver');
   if (ds[dia + 1]) new Image().src = foto(ds[dia + 1].foto);
-  $('#viaje-texto').innerHTML = `<div class="cuando">día ${dia + 1} de ${ds.length}, ${fecha(d.f)}</div><h2>${d.t}</h2><p>${d.d}</p><div class="dato">${d.h ? `${d.km} km, ${d.h}` : 'casi sin auto'}</div>`;
+  $('#viaje-texto').innerHTML = `<div class="cuando">día ${dia + 1} de ${ds.length}, ${fecha(d.f)}</div><h2>${d.t}</h2><p>${d.d}</p>${jornada(d)}`;
   $$('#linea-dias button').forEach((b, j) => { b.className = j < dia ? 'ido' : j === dia ? 'hoy' : ''; if (j === dia) b.setAttribute('aria-current', 'date'); else b.removeAttribute('aria-current'); });
   mapaChico.dia(dia);
 }
@@ -296,7 +313,7 @@ function pintarDormir() {
   if (p.base === 'anio') { caja.innerHTML = '<div class="cabeza-opciones"><h3>Año Nuevo, jue 31 dic</h3></div><p class="nota">Esa noche se decide aparte, en la lámina que viene.</p>'; return; }
   const b = BASES[p.base];
   caja.innerHTML = `<div class="cabeza-opciones"><h3>${b.lugar}, ${rango(p)}</h3><span class="nota">${falta ? plural(falta, 'parada por decidir', 'paradas por decidir') : 'Todas decididas'}</span></div>
-    <div class="opciones">${b.op.map((o, i) => `<button class="opcion ${E.noches[p.id] === i ? 'si' : ''}" data-opcion="${i}" aria-pressed="${E.noches[p.id] === i}"><b>${o.n}</b><small>${o.nota}</small><span class="precio">${o.est ? '≈ ' : ''}${pesos(o.p)}${o.sug ? '<span class="chip">sugerida</span>' : ''}</span></button>`).join('')}</div>
+    <div class="con-foto"><div class="foto" ${bg(b.foto, 1)} role="img" aria-label="${esc(b.lugar)}"></div><div class="opciones">${b.op.map((o, i) => `<button class="opcion ${E.noches[p.id] === i ? 'si' : ''}" data-opcion="${i}" aria-pressed="${E.noches[p.id] === i}"><b>${o.n}</b><small>${o.nota}</small><span class="precio">${o.est ? '≈ ' : ''}${pesos(o.p)}${o.sug ? '<span class="chip">sugerida</span>' : ''}</span></button>`).join('')}</div></div>
     <p class="nota" style="margin-top:12px">Precio por noche para lxs dos. ${b.aviso || ''} <a href="${buscar(b.q)}" target="_blank" rel="noopener">Ver más en Google</a></p>`;
 }
 /* Al elegir, pasa sola a la siguiente noche sin decidir */
@@ -308,14 +325,15 @@ function siguienteParada() {
 
 /* ---------- Año Nuevo y rápidas ---------- */
 function pintarAnio() {
-  $('#opciones-anio').innerHTML = ANIO.map(a => `<button class="anio ${E.anio === a.id ? 'si' : ''}" data-anio="${a.id}" aria-pressed="${E.anio === a.id}"><span class="foto" ${bg(a.foto)}></span>
+  $('#opciones-anio').innerHTML = anios().map(a => `<button class="anio ${E.anio === a.id ? 'si' : ''}" data-anio="${a.id}" aria-pressed="${E.anio === a.id}"><span class="foto" ${bg(a.foto)}></span>
     <span class="texto"><b>${a.n}</b><span>${a.d}</span><small>${a.ojo}</small><span class="pie-tarjeta"><span class="chip">≈ ${pesos(a.p)} lxs dos</span>${a.sug ? '<span class="chip sug">sugerida</span>' : ''}</span></span></button>`).join('');
 }
 function pintarRapidas() {
-  $('#lista-rapidas').innerHTML = RAPIDAS.map(r => `<div class="rapida"><b>${r.q}</b><small>${r.nota}</small><div class="ops">${r.op.map(([k, t]) => `<button class="${E.rapidas[r.id] === k ? 'si' : ''}" data-rapida="${r.id}" data-valor="${k}" aria-pressed="${E.rapidas[r.id] === k}">${t}</button>`).join('')}</div></div>`).join('');
+  $('#lista-rapidas').innerHTML = RAPIDAS.map(r => `<div class="rapida"><span class="foto" ${bg(r.foto, 1)}></span><b>${r.q}</b><small>${r.nota}</small><div class="ops">${r.op.map(([k, t]) => `<button class="${E.rapidas[r.id] === k ? 'si' : ''}" data-rapida="${r.id}" data-valor="${k}" aria-pressed="${E.rapidas[r.id] === k}">${t}</button>`).join('')}</div></div>`).join('');
 }
 
 /* ---------- Plata ---------- */
+const bencina = km => km / E.rinde * VIAJE.bencina;
 let entre = 1; /* 1: cada unx. 2: lxs dos */
 function cuentas() {
   const ps = paradas(), km = kms(ruta()), comida = COMIDA[E.rapidas.comida || 'cocinilla'];
@@ -326,7 +344,7 @@ function cuentas() {
     ['Dormir', ps.reduce((s, p) => s + opcionDe(p).p * p.fechas.length, 0) / 2, ps.every(p => opcionDe(p).decidida) ? 'Todas las paradas decididas' : `${ps.filter(p => opcionDe(p).decidida).length} de ${ps.length} paradas decididas. El resto usa la sugerida`],
     ['Comida', comida * 13, `Estimado: ${pesos(comida)} al día cada unx`],
     ['Panoramas', si.reduce((s, a) => s + (a.p || 0), 0), si.map(a => a.n).join(', ') || 'Ninguno todavía'],
-    ['Bencina', km / VIAJE.rendimiento * VIAJE.bencina / 2, `Estimado para ${miles(km)} km`]
+    ['Bencina', bencina(km) / 2, `${miles(km)} km a ${E.rinde} km por litro. Se ajusta en la lámina del auto`]
   ].map(([n, v, d]) => [n, redondo(v), d]);
   return { g, quizas, total: g.reduce((s, x) => s + x[1], 0) };
 }
@@ -349,7 +367,7 @@ function pintarPlata() {
   contar($('#total'), total * entre, v => pesos(v));
   $('#alterna-plata').innerHTML = [[1, 'cada unx'], [2, 'lxs dos']].map(([k, t]) => `<button data-entre="${k}" class="${entre === k ? 'si' : ''}" aria-pressed="${entre === k}">${t}</button>`).join('');
   $('#gastos').innerHTML = [...g].sort((a, b) => b[1] - a[1]).map(([n, v, d]) => `<div class="gasto"><b>${n}</b><span class="monto">${pesos(v * entre)}</span><i><em style="width:${(v / mayor * 100).toFixed(1)}%"></em></i><small>${esc(d)}</small></div>`).join('');
-  $('#nota-plata').textContent = (quizas ? `Si hacemos todos los "quizás", súmale ${pesos(quizas * entre)}. ` : '') + 'Es un aproximado, con precios vistos el 12 de diciembre. Comida, bencina y camping son estimados. Aparte queda la garantía del auto, que se bloquea en la tarjeta.';
+  $('#nota-plata').textContent = (quizas ? `Si hacemos todos los "quizás", súmale ${pesos(quizas * entre)}. ` : '') + 'Es un aproximado, con precios vistos el 12 y 13 de diciembre. Comida, bencina y camping son estimados. Aparte queda la garantía del auto, que se bloquea en la tarjeta.';
   /* Barra de abajo: total en vivo y cuánto cambió */
   contar($('#vivo-total'), total, v => pesos(v) + ' c/u');
   if (ultimoTotal !== null && ultimoTotal !== total) {
@@ -367,13 +385,14 @@ function listaReservas() {
   const ps = paradas();
   return RESERVAS.flatMap(x => {
     if (x.r && !x.r.includes(rutaId())) return [];
+    if (x.junta && juntaId() === 'no') return [];
     if (x.act) {
       const a = ACTIVIDADES.find(y => y.id === x.act), v = E.act[x.act];
-      if (!a.r.includes(rutaId()) || v === 'no' || (x.soloSi && v !== 'si' && v !== 'quizas')) return [];
+      if (!actividades().includes(a) || v === 'no' || (x.soloSi && v !== 'si' && v !== 'quizas')) return [];
     }
     if (x.anio) {
       const a = anioElegido();
-      return [{ ...x, t: 'Dormir el 31: ' + a.n[0].toLowerCase() + a.n.slice(1), d: a.ojo, url: { carpa: 'https://www.conaf.cl', cochrane: buscar('alojamiento Cochrane Chile'), tinaja: buscar('Patagonia 47g Puerto Guadal') }[a.id] }];
+      return [{ ...x, t: 'Dormir el 31: ' + a.n[0].toLowerCase() + a.n.slice(1), d: a.ojo, url: { carpa: 'https://www.conaf.cl', cochrane: buscar('alojamiento Cochrane Chile'), tinaja: buscar('Patagonia 47g Puerto Guadal'), cerca: buscar('cabañas Puerto Río Tranquilo'), cuatro: buscar('cabaña 4 personas Puerto Río Tranquilo'), camping31: buscar('camping Puerto Río Tranquilo') }[a.id] }];
     }
     if (x.base) return ps.filter(p => p.base === x.base).map(p => {
       const o = opcionDe(p), l = BASES[p.base].lugar;
@@ -406,17 +425,51 @@ function pintarListas() {
   $('#mochila b').textContent = Math.round(lleno * 100) + ' %'; $('#mochila span').textContent = `${hechas} de ${todo.length} cosas listas`;
 }
 
-/* ---------- Vuelos ---------- */
-const minutos = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
-function pintarVuelos() {
-  const v = E.vuelos, lleno = v.idaSale && v.idaLlega && v.vueltaSale && v.vueltaLlega, avisos = [];
-  $$('[data-vuelo]').forEach(i => { if (document.activeElement !== i) i.value = v[i.dataset.vuelo] || ''; });
-  $('#sello-vuelos').textContent = lleno ? 'horas anotadas' : 'falta anotar las horas'; $('#sello-vuelos').classList.toggle('listo', !!lleno);
-  /* Calces con el arriendo: retiro 16:45 (esperan 2 horas) y entrega 12:30 */
-  if (v.idaLlega && minutos(v.idaLlega) > 1110) avisos.push('Ojo: aterrizan muy encima de las 18:45, cuando Salfa suelta la reserva. Hay que llamarlos.');
-  else if (v.idaLlega && minutos(v.idaLlega) < 945) avisos.push('Llegan bastante antes de las 16:45. Vale la pena preguntar si entregan el auto antes.');
-  if (v.vueltaSale && minutos(v.vueltaSale) < 840) avisos.push('El vuelo de vuelta sale cerca de las 12:30. Conviene entregar el auto antes.');
-  $('#aviso-vuelos').textContent = avisos.join(' ') || 'Revisar que las fechas de lxs dos sean 26 de diciembre y 7 de enero, y qué maleta incluye la vuelta.';
+/* ---------- Vuelos y maletas ---------- */
+const VUELOS = [
+  { n: 'ida', f: 'sáb 26 dic', de: 'SCL', a: 'BBA', sale: '13:57', llega: '16:15', lugar: ['Santiago', 'Balmaceda'], pie: 'El auto nos espera a las 16:45.' },
+  { n: 'vuelta', f: 'jue 7 ene', de: 'BBA', a: 'SCL', sale: '13:58', llega: '16:18', lugar: ['Balmaceda', 'Santiago'], pie: 'Antes, entregar el auto a las 12:30.' }
+];
+const MALETAS = { jo: [['comprada', 'La de Jo en la ida es comprada.'], ['comprada', 'La de Jo en la vuelta también es comprada.']], agus: [['gratis', 'La de Agus en la ida sale gratis por la WorldMember, hasta fin de año.'], ['comprada', 'La de Agus en la vuelta es comprada: el 7 de enero ya no corre el beneficio.']] };
+const AVION = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>';
+const BOLSO = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M8 6V2h8v4h3a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm2 0h4V4h-4z"/></svg>';
+$('#pasajes').innerHTML = VUELOS.map(v => `<article class="pasaje"><div class="pasaje-alto"><span class="dato">${v.n}, ${v.f}</span><span class="dato">LATAM Basic</span></div>
+  <div class="pasaje-ruta"><div><b>${v.de}</b><span>${v.lugar[0]}</span><strong>${v.sale}</strong></div><div class="vuela ${v.n}"><i></i><span>${AVION}</span></div><div><b>${v.a}</b><span>${v.lugar[1]}</span><strong>${v.llega}</strong></div></div><p>${v.pie}</p></article>`).join('');
+$('#maletas').innerHTML = `<span></span><small>ida</small><small>vuelta</small>` + ['jo', 'agus'].map(q => `<b>${NOMBRE[q]}</b>` + MALETAS[q].map(([t], i) => `<button data-maleta="${q}-${i}" class="${t}">${BOLSO}<span>${t}</span></button>`).join('')).join('');
+
+/* ---------- El auto y la bencina ---------- */
+const AUTO = [['crosstrek-0', 'por delante'], ['crosstrek-1', 'por atrás'], ['crosstrek-2', 'por dentro']];
+let vistaAuto = 0;
+function pintarAuto() {
+  $('#auto-foto').style.backgroundImage = `url(fotos/${AUTO[vistaAuto][0]}.jpg)`;
+  $('#auto-minis').innerHTML = AUTO.map(([k, t], i) => `<button data-vista="${i}" class="${i === vistaAuto ? 'si' : ''}" aria-pressed="${i === vistaAuto}"><span class="foto" style="background-image:url(fotos/${k}-c.jpg)"></span>${t}</button>`).join('');
+  const km = kms(ruta()), litros = km / E.rinde, n = litros / VIAJE.estanque;
+  contar($('#bencina-total'), redondo(bencina(km)), v => pesos(v));
+  $('#rinde').value = E.rinde; $('#rinde-texto').textContent = `${E.rinde} km por litro`;
+  $('#bencina-detalle').textContent = `${miles(km)} km con la ruta ${ruta().letra}: ${miles(litros)} litros, ${n.toLocaleString('es-CL', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} estanques, a unos ${pesos(VIAJE.bencina)} el litro.`;
+  /* Dibujo: un estanque por columna, se llenan según lo que se gasta */
+  if (!$('#estanque rect')) $('#estanque').innerHTML = [0, 1, 2].map(k => `<rect x="${k * 32 + 1}" y="6" width="26" height="108" rx="7" fill="#ddd"/><rect class="nivel" x="${k * 32 + 1}" width="26" rx="7" fill="#c4552d"/>`).join('');
+  $$('#estanque .nivel').forEach((v, k) => { const a = 108 * Math.max(0, Math.min(1, n - k)); v.setAttribute('y', 114 - a); v.setAttribute('height', a); });
+}
+$('#rinde').addEventListener('input', e => { E.rinde = +e.target.value; guardar(); pintarAuto(); pintarPlata(); pintarActa(); });
+
+/* ---------- Tiempos reales ---------- */
+let calma = 0;
+function pintarTiempos() {
+  $('#alterna-tiempos').innerHTML = ['a la rápida', 'con calma'].map((t, i) => `<button data-calma="${i}" class="${calma === i ? 'si' : ''}" aria-pressed="${calma === i}">${t}</button>`).join('');
+  if (!$('.tiempo')) $('#lista-tiempos').innerHTML = TIEMPOS.map(t => `<article class="tiempo"><div class="foto" ${bg(t.foto, 1)}>${t.nota ? `<span class="chip sug">${t.nota}</span>` : ''}</div><div><small>${t.n}</small><b></b><i><em></em></i><p></p></div></article>`).join('');
+  $$('.tiempo').forEach((c, i) => { const [h, t, d] = TIEMPOS[i][calma ? 'b' : 'a']; $('b', c).textContent = t; $('p', c).textContent = d; $('em', c).style.width = h / 12 * 100 + '%'; });
+}
+
+/* ---------- Juntarse en Año Nuevo ---------- */
+function pintarJunta() {
+  $('#opciones-junta').innerHTML = JUNTA.map(j => `<button class="junta ${E.junta === j.id ? 'si' : ''}" data-junta="${j.id}" aria-pressed="${E.junta === j.id}"><span class="foto" ${bg(j.foto, 1)}></span><span class="texto"><b>${j.n}${j.sug ? '<span class="chip sug">sugerida</span>' : ''}</b><span>${j.d}</span><small>${j.pro}</small><small class="contra">${j.contra}</small></span></button>`).join('');
+  const el31 = juntaId() === '31' ? 'tranquilo' : { carpa: 'chacabuco', cochrane: 'cochrane', tinaja: 'guadal' }[anioElegido().id];
+  const nuestra = Object.fromEntries(ruta().dias.map(d => [d.f, d.base === 'anio' ? el31 : d.base])), fs = Object.keys(AMIGXS), iguales = fs.filter(f => nuestra[f] === AMIGXS[f]);
+  const fila = (n, de) => `<b>${n}</b>${fs.map(f => `<span class="${iguales.includes(f) ? 'junto' : ''}">${CORTO[de[f]]}</span>`).join('')}`;
+  $('#cruces').innerHTML = `<b>noche del</b>${fs.map(f => `<i>${numero(f)}</i>`).join('')}${fila('ellxs', AMIGXS)}${fila('lxs dos', nuestra)}`;
+  const mas = kms(ruta()) - ruta().planes.no.reduce((s, d) => s + d.km, 0);
+  $('#nota-junta').textContent = `Con la ruta ${ruta().letra}, ${iguales.length ? `coincidimos ${plural(iguales.length, 'noche', 'noches')}` : 'no coincidimos ninguna noche'}${juntaId() === 'no' ? '.' : mas ? `, y son ${miles(mas)} km más que sin juntarnos.` : ', sin sumar kilómetros.'}`;
 }
 
 /* ---------- Acta y firmas ---------- */
@@ -424,10 +477,11 @@ function resumen() {
   const lista = k => actividades().filter(a => E.act[a.id] === k).map(a => a.n);
   const rap = id => { const o = RAPIDAS.find(y => y.id === id).op.find(([k]) => k === E.rapidas[id]); return o ? o[1] : null; };
   return [
+    ['Junta de Año Nuevo', E.junta ? JUNTA.find(j => j.id === E.junta).n : null, 'junta'],
     ['Ruta', E.ruta ? `${ruta().letra}. ${ruta().nombre}` : null, 'ruta'],
     ['Panoramas', lista('si').length ? lista('si') : actividades().every(a => E.act[a.id]) ? 'ninguno fijo' : null, 'actividades'],
     ['Quizás', lista('quizas').length ? lista('quizas') : 'nada', 'actividades'],
-    ...paradas().map(p => { const o = opcionDe(p); return [p.base === 'anio' ? 'Año Nuevo' : `${nombreParada(p)}, ${rango(p)}`, o.decidida ? o.n : null, p.base === 'anio' ? 'anio' : 'dormir', p.id]; }),
+    ...paradas().map(p => { const o = opcionDe(p); return [p.base === 'anio' ? 'Dormir el 31' : `${nombreParada(p)}, ${rango(p)}`, o.decidida ? o.n : null, p.base === 'anio' ? 'anio' : 'dormir', p.id]; }),
     ['Comida', rap('comida'), 'rapidas'], ['Maneja', rap('maneja'), 'rapidas'], ['Compras', rap('compras'), 'rapidas'], ['Plata allá', rap('plata'), 'rapidas'], ['Recuerdo', rap('recuerdo'), 'rapidas'],
     ['Cada unx', '≈ ' + pesos(cuentas().total) + ' sin vuelos', 'plata']
   ];
@@ -518,7 +572,7 @@ function llover(si) {
 /* ---------- Pintar ---------- */
 function pintarTodo() {
   const f = document.activeElement, huella = f && f.dataset && Object.keys(f.dataset).length ? f.tagName.toLowerCase() + Object.entries(f.dataset).filter(([k]) => k !== 'a').map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(v)}"]`).join('') : null;
-  pintarRutas(); pintarJuego(); pintarDormir(); pintarAnio(); pintarRapidas(); pintarPlata(); pintarListas(); pintarVuelos(); pintarActa();
+  pintarJunta(); pintarAuto(); pintarRutas(); pintarJuego(); pintarDormir(); pintarAnio(); pintarRapidas(); pintarPlata(); pintarListas(); pintarActa();
   /* Devuelve el foco a lo que se acaba de tocar, para usarlo con teclado */
   if (huella && !document.activeElement.matches('input')) $$(huella, laminas[actual]).at(0)?.focus({ preventScroll: true });
 }
@@ -537,7 +591,7 @@ function ir(n, historial = true) {
   document.body.classList.toggle('osc', l.classList.contains('oscura')); document.body.classList.toggle('plena-activa', l.classList.contains('plena'));
   $$('#avance button').forEach((b, i) => { b.classList.toggle('hecha', i <= n); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   $('#contador').textContent = `${n + 1}/${laminas.length}`;
-  $('#marcador').classList.toggle('oculto', n < indice('ruta')); /* la plata aparece cuando se empieza a decidir */
+  $('#marcador').classList.toggle('oculto', n < indice('junta')); /* la plata aparece cuando se empieza a decidir */
   $('#antes').disabled = n === 0; $('#despues').disabled = n === laminas.length - 1;
   $('#sigue').textContent = laminas[n + 1]?.dataset.nombre || ''; $('#despues').setAttribute('aria-label', 'siguiente: ' + $('#sigue').textContent);
   if (historial) try { history.replaceState(null, '', '#' + l.id); } catch (e) { /* abierto como archivo */ }
@@ -598,7 +652,7 @@ $('#ver-creditos').onclick = () => {
 $('#reiniciar').onclick = () => { $('#menu').close(); preguntar('¿Empezar de cero?', 'Se borran las decisiones, los votos y todo lo marcado en este aparato.', 'sí, borrar todo', () => { E = vacio(); mirando = null; juego = null; verTodas = false; rutaViaje = null; cambio(); ir(0); }); };
 $('#guardar-offline').onclick = async () => {
   const a = $('#aviso-menu'); if (!('serviceWorker' in navigator) || !('caches' in window)) { a.textContent = 'Este navegador no lo permite.'; return; }
-  a.textContent = 'Guardando, son unos 7 MB...';
+  a.textContent = 'Guardando, son unos 14 MB...';
   try {
     await navigator.serviceWorker.ready;
     const c = await caches.open('austral-fotos'), l = ['fotos/portada.jpg', ...Object.keys(FOTOS).flatMap(k => [`fotos/${k}.jpg`, `fotos/${k}-c.jpg`])];
@@ -613,6 +667,9 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (d.ir !== undefined) { $('#menu').close(); return ir(+d.ir); }
   if (d.aLamina) { if (d.aParada) { mirando = d.aParada; pintarDormir(); } return ir(indice(d.aLamina)); }
+  if (d.maleta) { const [q, i] = d.maleta.split('-'); $$('[data-maleta]').forEach(x => x.classList.toggle('si', x === b)); $('#nota-maletas').textContent = MALETAS[q][i][1]; return; }
+  if (d.vista !== undefined) { vistaAuto = +d.vista; return pintarAuto(); }
+  if (d.calma !== undefined) { calma = +d.calma; return pintarTiempos(); }
   if (d.dia !== undefined) { pausar(); return verDia(+d.dia); }
   if (d.parada) { mirando = d.parada; return pintarDormir(); }
   if (d.pestana) { pestana = d.pestana; return pintarListas(); }
@@ -624,7 +681,8 @@ document.addEventListener('click', e => {
   if (d.revotar) return preguntar('¿Votar de nuevo?', 'Se borran los votos y lo decidido en panoramas.', 'sí, de nuevo', () => { E.votos = { jo: {}, agus: {} }; E.act = {}; verTodas = false; juego = null; cambio(); });
   if (d.firma) { if (E.firmas[d.firma] && Date.now() - recienFirmado > 700) firmar(d.firma); return; }
   /* Tocar de nuevo lo elegido lo deja sin decidir */
-  if (d.ruta) { E.ruta = E.ruta === d.ruta ? null : d.ruta; dia = 0; verRuta(rutaId()); }
+  if (d.junta) { E.junta = E.junta === d.junta ? null : d.junta; dia = 0; mirando = null; juego = null; if (E.junta && E.junta !== 'no') { const r = b.getBoundingClientRect(); fiesta((r.left + r.width / 2) / innerWidth, .3); } }
+  else if (d.ruta) { E.ruta = E.ruta === d.ruta ? null : d.ruta; dia = 0; verRuta(rutaId()); }
   else if (d.opcion) { const i = +d.opcion; cambiada = mirando; if (E.noches[mirando] === i) delete E.noches[mirando]; else { E.noches[mirando] = i; siguienteParada(); } }
   else if (d.anio) { E.anio = E.anio === d.anio ? null : d.anio; if (E.anio) { const r = b.getBoundingClientRect(); fiesta((r.left + r.width / 2) / innerWidth, .3); } }
   else if (d.act) { if (E.act[d.act] === d.voto) delete E.act[d.act]; else E.act[d.act] = d.voto; }
@@ -642,7 +700,6 @@ $('#agregar').addEventListener('submit', e => {
   e.preventDefault(); const t = $('#nuevo').value.trim(); if (!t) return;
   E.propios.push({ id: 'p' + Date.now(), tab: pestana, t, q: NOMBRE[pestana] ? pestana : 'ambos' }); $('#nuevo').value = ''; cambio();
 });
-$$('[data-vuelo]').forEach(i => i.addEventListener('input', () => { E.vuelos[i.dataset.vuelo] = i.value; guardar(); pintarVuelos(); }));
 $('#copiar').onclick = async () => { $('#aviso-acta').textContent = await alPortapapeles(textoNota()) ? 'Copiado. Pégalo en la nota de lxs dos.' : 'No se pudo copiar en este navegador.'; };
 $('#mandar').onclick = mandar;
 
@@ -667,7 +724,7 @@ function partir() {
   }
   ir(Math.max(0, indice(h)));
 }
-pintarTodo(); partir();
+pintarTiempos(); pintarTodo(); partir();
 addEventListener('hashchange', () => { if (location.hash.startsWith('#d=')) partir(); else { const i = indice(location.hash.slice(1)); if (i >= 0) ir(i); } });
 /* Sin señal: solo actúa dentro de /austral/ */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

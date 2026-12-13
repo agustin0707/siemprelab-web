@@ -186,5 +186,27 @@ const FOTOS = {
   "Jason Hollinger",
   "CC BY 2.0",
   "https://commons.wikimedia.org/wiki/File:Study_in_Gravel_(3184558307).jpg"
- ]
+ ],
+ "crosstrek-0": ["Subaru Crosstrek", "OWS Photography", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Subaru_Crosstrek_(GU)_Washington_DC_Metro_Area,_USA.jpg"],
+ "crosstrek-1": ["Subaru Crosstrek, atrás", "Alexander-93", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Subaru_Crosstrek_(GU)_Auto_Zuerich_2023_1X7A0901.jpg"],
+ "crosstrek-2": ["Subaru Crosstrek, por dentro", "Ethan Llamas", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Subaru_Crosstrek_GU_2.0_e-Boxer_MHEV_interior.jpg"],
+ "guanacos-0": ["Guanacos en el valle Chacabuco", "ZedPlusIxe", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Guanacos_in_Chacabuco_valley_Chilean_Patagonia.jpg"],
+ "tranquilo-0": ["El lago en Puerto Río Tranquilo", "M M from Switzerland", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Puerto_Tranquilo,_Chile_(10775984195).jpg"],
+ "tranquilo-1": ["Botes en Río Tranquilo", "Lin linao", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Puente_del_r%C3%ADo_Tranquilo.jpg"],
+ "tranquilo-2": ["Casa frente al lago en Puerto Río Tranquilo", "LBM1948", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Puerto_Tranquilo_3.jpg"],
+ "ripio-0": ["Carretera Austral camino a Cochrane", "Manuel Cañón P.", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:CARRETERA_AUSTRAL,_CAMINO_A_COCHRANE_-_panoramio.jpg"],
+ "ripio-1": ["La ruta junto al Baker", "Manuel Cañón P.", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rio_Baker_en_carrtera_austral_-_panoramio.jpg"],
+ "super-0": ["Verduras", "Daderot", "CC0", "https://commons.wikimedia.org/wiki/File:Vegetables_in_supermarket_-_DSC04975-001.JPG"],
+ "laguna-castillo-0": ["Laguna Cerro Castillo", "LissaBix", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cerro_Castillo_Lagoon.jpg"],
+ "tortel-9": ["Pasarelas de Tortel", "Manuel Cañón P.", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Pasarelas_en_Caleta_Tortel_-_panoramio.jpg"],
+ "cochrane-2": ["Río Cochrane", "Natalia Reyes Escobar", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Cochrane_Reserva_Nacional_Lago_Cochrane_02.jpg"],
+ "cochrane-3": ["Reserva Lago Cochrane", "Natalia Reyes Escobar", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Reserva_Nacional_Lago_Cochrane_08.jpg"],
+ "asado-0": ["Cordero al palo", "Mriquelm http://www.corderoalpalo.cl/", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Asado_de_cordero_al_palo.jpg"],
+ "carpa-0": ["Carpa de noche", "VinceTraveller", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Under_the_stars_,_Sous_les_%C3%A9toiles_-_Flickr_-_VinceTraveller.jpg"],
+ "bengala-0": ["Bengala de Año Nuevo", "Verwandtschaft (Erlaubnis liegt vor)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2012-12-31_Wunderkerze_Silvester_01.jpg"],
+ "bencina-0": ["Surtidor", "Rjcastillo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Surtidor_de_Combustible.jpg"],
+ "coyhaique-0": ["Coyhaique desde arriba", "Rakela", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Coyhaique_desde_la_RNC.jpg"],
+ "avion-0": ["A320 de LATAM", "Carlos Daniel Dobelli from C.A.B.A., Argentina", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:LATAM_A320-233_LV-BSJ_(33907622701).jpg"],
+ "polaroid-0": ["Cámara Polaroid", "Pierre André Leclercq", "CC0", "https://commons.wikimedia.org/wiki/File:Appareil_photo_instantan%C3%A9_Polaroid_Spirit_600_(1).jpg"],
+ "billetes-0": ["Billete de 20 mil pesos", "Darwish Banknotes", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:20000_Chilean_peso_(reverse).webp"]
 };

@@ -1,7 +1,7 @@
 /* Austral 2.0 · para abrirla sin señal.
    Solo controla /austral/. No toca el resto de siemprelab.cl ni sus memorias. */
 const PAGINA = 'austral-pagina', FOTOS = 'austral-fotos';
-const BASE = ['./', 'index.html', 'austral.css?v=1', 'austral.js?v=1', 'datos.js?v=1', 'mapa.js?v=1', 'fotos.js?v=1', 'fotos/icono.png'];
+const BASE = ['./', 'index.html', 'austral.css?v=2', 'austral.js?v=2', 'datos.js?v=2', 'mapa.js?v=2', 'fotos.js?v=2', 'fotos/icono.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(PAGINA).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

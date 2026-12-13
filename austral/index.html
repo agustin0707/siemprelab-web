@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="austral.css?v=1">
+  <link rel="stylesheet" href="austral.css?v=2">
 </head>
 <body>
 
@@ -50,46 +50,77 @@
       </div>
     </section>
 
-    <!-- Lo que ya está -->
-    <section class="lamina clara" id="listo" data-nombre="lo que ya está">
+    <!-- Vuelos -->
+    <section class="lamina oscura plena" id="vuelos" data-nombre="los vuelos">
+      <div class="foto-fondo" id="foto-vuelos"></div><div class="velo fuerte"></div>
       <div class="contenido">
         <h2 data-a>Ya no hay vuelta atrás.</h2>
-        <div class="dos-col" data-a>
-          <article class="tarjeta">
-            <span class="sello listo">reservado</span>
-            <h3>El auto</h3>
-            <p>Subaru Crosstrek AWD automático, o uno de la misma categoría. Salfa Rent.</p>
-            <dl class="datos">
-              <div><dt>retiro</dt><dd>sáb 26 dic, 16:45</dd></div>
-              <div><dt>entrega</dt><dd>jue 7 ene, 12:30</dd></div>
-              <div><dt>dónde</dt><dd>Aeropuerto Balmaceda</dd></div>
-              <div><dt>total</dt><dd>$712.862</dd></div>
-            </dl>
-            <p class="nota">Caben 1 maleta grande y 2 chicas. Nos guardan el auto hasta 2 horas.</p>
-          </article>
-          <article class="tarjeta">
-            <span class="sello" id="sello-vuelos"></span>
-            <h3>Los vuelos</h3>
-            <p>Santiago a Balmaceda, ida y vuelta. Abrir LATAM y anotar las horas acá.</p>
-            <div class="horas">
-              <fieldset><legend>ida, 26 dic</legend><label>sale <input type="time" data-vuelo="idaSale"></label><label>llega <input type="time" data-vuelo="idaLlega"></label></fieldset>
-              <fieldset><legend>vuelta, 7 ene</legend><label>sale <input type="time" data-vuelo="vueltaSale"></label><label>llega <input type="time" data-vuelo="vueltaLlega"></label></fieldset>
-            </div>
-            <p class="nota" id="aviso-vuelos" aria-live="polite"></p>
-          </article>
+        <div class="dos-col" id="pasajes" data-a></div>
+        <div class="maletas" data-a>
+          <h3>Maletas de bodega</h3>
+          <div class="maletas-tabla" id="maletas"></div>
+          <p class="nota" id="nota-maletas" aria-live="polite">Toca una maleta para ver el detalle.</p>
         </div>
       </div>
     </section>
 
-    <!-- Lo que cambió -->
-    <section class="lamina clara" id="cambios" data-nombre="lo que cambió">
+    <!-- El auto y la bencina -->
+    <section class="lamina clara" id="auto" data-nombre="el auto">
       <div class="contenido">
-        <h2 data-a>Tres cosas que no sabíamos.</h2>
-        <ul class="cambios">
-          <li data-a><b><s>14</s> 12 noches</b><p>Con las fechas del auto, el plan largo ya no cabe. Hay que elegir qué dejar.</p></li>
-          <li data-a><b><s>Caminar sobre el Exploradores</s></b><p>CONAF lo cerró de forma definitiva. Todavía hay agencias que lo ofrecen: no lo compremos.</p></li>
-          <li data-a><b><s>Cupo seguro en la barcaza</s></b><p>En Chile Chico, el contrato de la naviera termina el 4 de enero. Desde el 5 solo se puede pedir cupo, sin garantía.</p></li>
-        </ul>
+        <div class="auto-grilla">
+          <div data-a>
+            <div class="auto-foto foto" id="auto-foto" role="img" aria-label="Subaru Crosstrek"></div>
+            <div class="auto-minis" id="auto-minis"></div>
+            <p class="nota">Foto de referencia. Salfa entrega este u otro de la misma categoría.</p>
+          </div>
+          <div data-a>
+            <h2>Subaru Crosstrek AWD</h2>
+            <dl class="datos">
+              <div><dt>retiro</dt><dd>sáb 26 dic, 16:45, Balmaceda</dd></div>
+              <div><dt>entrega</dt><dd>jue 7 ene, 12:30, Balmaceda</dd></div>
+              <div><dt>arriendo en Salfa</dt><dd>$712.862</dd></div>
+              <div><dt>caben</dt><dd>1 maleta grande y 2 chicas</dd></div>
+            </dl>
+            <div class="bencina">
+              <svg class="estanque" id="estanque" viewBox="0 0 92 120" aria-hidden="true"></svg>
+              <div>
+                <span class="dato">bencina, estimado para lxs dos</span>
+                <b id="bencina-total"></b>
+                <p class="nota" id="bencina-detalle" aria-live="polite"></p>
+              </div>
+              <label class="deslizar"><span>rinde <b id="rinde-texto"></b></span><input type="range" id="rinde" min="9" max="14" step="1"><small>9, ripio y cargado</small><small>14, lo que dice la ficha</small></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiempos reales -->
+    <section class="lamina clara" id="tiempos" data-nombre="cuánto pide cada lugar">
+      <div class="contenido">
+        <div class="fila" data-a><h2>¿Cuánto tiempo pide cada lugar?</h2><div class="alterna" id="alterna-tiempos"></div></div>
+        <div class="tiempos" id="lista-tiempos" data-a></div>
+      </div>
+    </section>
+
+    <!-- Avisos -->
+    <section class="lamina clara" id="cambios" data-nombre="dos avisos">
+      <div class="contenido">
+        <h2 data-a>Dos avisos antes de elegir.</h2>
+        <div class="dos-col">
+          <article class="aviso" data-a><div class="foto" style="background-image:url(fotos/exploradores-2.jpg)"></div><div><b><s>Caminar sobre el Exploradores</s></b><p>CONAF lo cerró de forma definitiva. Todavía hay agencias que lo ofrecen: no lo compremos. Los miradores siguen abiertos.</p></div></article>
+          <article class="aviso" data-a><div class="foto" style="background-image:url(fotos/puerto-ibanez-2.jpg)"></div><div><b><s>Cupo seguro en la barcaza</s></b><p>En Chile Chico, el contrato de la naviera termina el 4 de enero. Desde el 5 solo se puede pedir cupo, sin garantía.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decisión: juntarse en Año Nuevo -->
+    <section class="lamina oscura" id="junta" data-nombre="¿nos juntamos?">
+      <div class="contenido">
+        <h2 data-a>¿Nos juntamos en Año Nuevo?</h2>
+        <div class="tres-col" id="opciones-junta" data-a></div>
+        <div class="cruces" id="cruces" data-a></div>
+        <p class="nota" id="nota-junta" data-a aria-live="polite"></p>
       </div>
     </section>
 
@@ -168,7 +199,8 @@
     </section>
 
     <!-- Lluvia y camino -->
-    <section class="lamina oscura" id="lluvia" data-nombre="si llueve">
+    <section class="lamina oscura plena" id="lluvia" data-nombre="si llueve">
+      <div class="foto-fondo" id="foto-lluvia"></div><div class="velo fuerte"></div>
       <canvas id="gotas" aria-hidden="true"></canvas>
       <div class="contenido">
         <h2 data-a>Va a llover. Da lo mismo.</h2>
@@ -262,9 +294,9 @@
 
   <canvas id="fiesta" aria-hidden="true"></canvas>
 
-  <script src="fotos.js?v=1"></script>
-  <script src="mapa.js?v=1"></script>
-  <script src="datos.js?v=1"></script>
-  <script src="austral.js?v=1"></script>
+  <script src="fotos.js?v=2"></script>
+  <script src="mapa.js?v=2"></script>
+  <script src="datos.js?v=2"></script>
+  <script src="austral.js?v=2"></script>
 </body>
 </html>

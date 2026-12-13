@@ -292,3 +292,59 @@ dialog::backdrop { background: rgba(10,10,10,.6); } dialog[open] { animation: su
   #ruta h2 { font-size: 36px; margin-bottom: 14px; }
   #ruta h2 br { display: none; }
 }
+
+/* ---------- Vuelos ---------- */
+.velo.fuerte { background: linear-gradient(180deg, rgba(12,12,12,.66), rgba(12,12,12,.8)); }
+#foto-vuelos { background-image: url(fotos/avion-0.jpg); } #foto-lluvia { background-image: url(fotos/tortel-5.jpg); }
+.pasaje { background: var(--papel); color: var(--negro); border-radius: 16px; padding: 18px 24px; line-height: 1.4; }
+.pasaje-alto { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px dashed #cfc9ba; } .pasaje .dato, .bencina .dato { font-family: var(--mono); font-size: 13px; color: #625d52; }
+.pasaje-ruta { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 16px 0 10px; } .pasaje-ruta > div:last-child { text-align: right; }
+.pasaje-ruta b { display: block; font-size: clamp(34px, 4.2vw, 56px); font-weight: 600; letter-spacing: -.05em; line-height: 1; } .pasaje-ruta div > span { display: block; font-size: 14px; color: #625d52; margin: 4px 0; } .pasaje-ruta strong { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vuela { position: relative; height: 44px; container-type: inline-size; } .vuela i { position: absolute; left: 0; right: 0; top: 21px; border-top: 2px dotted #a9a293; }
+.pasaje-ruta .vuela span { position: absolute; left: calc(50% - 17px); top: 5px; margin: 0; width: 34px; height: 34px; background: var(--papel); } .vuela svg { width: 34px; height: 34px; fill: var(--acento); transform: rotate(90deg); display: block; }
+.lamina.activa .vuela span { animation: volar 1.6s .5s var(--sale) backwards; } .lamina.activa .vuela.vuelta span { animation-delay: .9s; } @keyframes volar { from { left: 0; opacity: 0; } }
+.maletas { margin-top: 20px; } .maletas h3 { margin-bottom: 10px; } .maletas-tabla { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 8px; align-items: center; max-width: 620px; } .maletas-tabla small { font-family: var(--mono); font-size: 13px; opacity: .8; }
+.maletas-tabla button { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 12px; background: rgba(255,255,255,.16); font-weight: 500; transition: transform .2s var(--sale), background .2s; } .maletas-tabla button:hover { transform: translateY(-2px); background: rgba(255,255,255,.24); } .maletas-tabla svg { width: 20px; height: 24px; fill: currentColor; } .maletas-tabla .gratis { background: var(--acento); } .maletas-tabla .si { box-shadow: 0 0 0 2px #fff; }
+#nota-maletas { margin-top: 10px; color: rgba(255,255,255,.86); }
+
+/* ---------- Auto y bencina ---------- */
+.auto-grilla { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.auto-foto { border-radius: 18px; aspect-ratio: 16 / 10; max-height: calc(var(--alto) - 320px); min-height: 220px; width: 100%; transition: background-image .4s; }
+.auto-minis { display: flex; gap: 10px; margin: 10px 0; } .auto-minis button { flex: 1; font-size: 13.5px; text-align: center; line-height: 1.8; } .auto-minis .foto { height: 70px; border-radius: 10px; opacity: .7; transition: opacity .2s; } .auto-minis button:hover .foto { opacity: 1; } .auto-minis .si { font-weight: 600; } .auto-minis .si .foto { opacity: 1; box-shadow: 0 0 0 3px var(--acento); }
+#auto h2 { font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 16px; }
+.bencina { background: #fff; border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 72px 1fr; gap: 12px 18px; align-items: center; margin-top: 8px; } .estanque { width: 72px; } .estanque .nivel { transition: y .5s var(--sale), height .5s var(--sale); }
+#bencina-total { display: block; font-size: 38px; font-weight: 600; letter-spacing: -.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.deslizar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 14px; } .deslizar span, .deslizar input { grid-column: 1 / -1; } .deslizar small { font-size: 12.5px; color: var(--suave); } .deslizar input { width: 100%; height: 32px; accent-color: var(--acento); cursor: pointer; }
+
+/* ---------- Tiempos ---------- */
+#tiempos h2 { margin-bottom: 0; } #tiempos .fila { margin-bottom: 20px; }
+.tiempos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .tiempo { background: #fff; border-radius: 14px; overflow: hidden; } .tiempo .foto { height: clamp(96px, 17vh, 160px); padding: 10px; transition: background-size .4s; } .tiempo > div:last-child { padding: 12px 15px 15px; }
+.tiempo small { font-size: 14px; color: var(--suave); } .tiempo b { display: block; font-size: 23px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; } .tiempo i { display: block; height: 7px; border-radius: 7px; background: var(--gris); margin: 8px 0 9px; overflow: hidden; } .tiempo em { display: block; height: 100%; border-radius: 7px; background: var(--acento); transition: width .6s var(--sale); } .tiempo p { font-size: 14px; line-height: 1.4; color: #4d4d4d; }
+
+/* ---------- Avisos ---------- */
+.aviso { background: #fff; border-radius: 18px; overflow: hidden; } .aviso .foto { height: clamp(180px, 36vh, 340px); } .aviso > div:last-child { padding: 22px 26px 26px; line-height: 1.45; } .aviso b { font-size: clamp(23px, 2.5vw, 34px); font-weight: 600; letter-spacing: -.035em; line-height: 1.15; } .aviso p { margin-top: 10px; color: #4d4d4d; }
+.aviso s { text-decoration: none; color: #767676; background: linear-gradient(var(--acento), var(--acento)) 0 54% / 100% .09em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .lamina.activa .aviso s { animation: tachar .6s .7s var(--sale) backwards; }
+
+/* ---------- Junta ---------- */
+.junta { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.09); line-height: 1.45; transition: background .25s, color .25s, transform .3s var(--sale); } .junta:hover { transform: translateY(-4px); background: rgba(255,255,255,.14); } .junta .foto { height: clamp(90px, 19vh, 180px); width: 100%; }
+.junta .texto { padding: 15px 18px 18px; display: flex; flex-direction: column; gap: 5px; font-size: 15px; } .junta b { font-size: 21px; font-weight: 600; letter-spacing: -.02em; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; } .junta small { font-size: 14px; opacity: .88; } .junta small::before { content: '+'; font-family: var(--mono); margin-right: 8px; } .junta small.contra::before { content: '\2212'; } .junta.si { background: var(--papel); color: var(--negro); box-shadow: 0 0 0 4px var(--acento); }
+.cruces { display: grid; grid-template-columns: 84px repeat(8, minmax(0, 1fr)); gap: 5px; margin: 20px 0 10px; align-items: center; font-size: 13.5px; } .cruces b { font-weight: 500; } .cruces i { font-style: normal; text-align: center; font-weight: 600; } .cruces span { text-align: center; padding: 9px 3px; border-radius: 8px; background: rgba(255,255,255,.1); transition: background .3s; } .cruces .junto { background: var(--acento); font-weight: 600; }
+
+/* ---------- Fotos en noches y rápidas, y reparto del día ---------- */
+.con-foto { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 10px; } .con-foto > .foto { border-radius: 14px; min-height: 138px; }
+.rapida { grid-template-columns: 96px minmax(0, 1fr) auto; } .rapida .foto { grid-row: 1 / span 2; height: 64px; border-radius: 10px; } .rapida b, .rapida small { grid-column: 2; } .rapida .ops { grid-column: 3; }
+.jornada { margin-top: 18px; max-width: 560px; } .jornada i { display: flex; gap: 3px; height: 10px; } .jornada em { border-radius: 9px; min-width: 6px; } .jornada .auto { --c: #fff; } .jornada .paseo { --c: var(--acento); } .jornada .libre { --c: rgba(255,255,255,.34); } .jornada em { background: var(--c); }
+.jornada > div { display: flex; flex-wrap: wrap; gap: 3px 18px; margin-top: 9px; font-family: var(--mono); font-size: 13px; } .jornada span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 7px; }
+
+@media (max-width: 860px) {
+  .auto-grilla { grid-template-columns: minmax(0, 1fr); gap: 22px; } .auto-foto { max-height: none; }
+  .tiempos { grid-template-columns: minmax(0, 1fr); gap: 10px; } .tiempo { display: grid; grid-template-columns: 112px minmax(0, 1fr); } .tiempo .foto { height: auto; padding: 8px 6px; } .tiempo .chip { white-space: normal; display: block; font-size: 12px; border-radius: 8px; line-height: 1.3; }
+  .junta { display: grid; grid-template-columns: 96px minmax(0, 1fr); } .junta .foto { height: auto; } .junta .texto { padding: 14px 16px; }
+  .cruces { grid-template-columns: 66px minmax(0, 1fr) minmax(0, 1fr); } .cruces { grid-auto-flow: column; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(9, auto); }
+  .con-foto { grid-template-columns: minmax(0, 1fr); } .con-foto > .foto { min-height: 110px; }
+  .rapida { grid-template-columns: 72px minmax(0, 1fr); gap: 4px 14px; } .rapida .foto { height: 60px; } .rapida .ops { grid-column: 1 / -1; grid-row: auto; }
+  .pasaje { padding: 16px 18px; } .dos-col { gap: 14px; } .maletas-tabla { grid-template-columns: 48px 1fr 1fr; } .maletas-tabla button { padding: 11px 12px; gap: 9px; font-size: 15px; }
+}
+@media (min-width: 861px) and (max-width: 1100px) { .tiempos { grid-template-columns: repeat(4, minmax(0, 1fr)); } .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 861px) and (max-height: 760px) { .tiempo .foto { height: 88px; } .tiempo p { font-size: 13px; } .junta .foto { height: 84px; } .rapida { padding: 10px 0; } .rapida .foto { height: 54px; } .pasaje { padding: 14px 20px; } .estanque { width: 56px; } .bencina { grid-template-columns: 56px 1fr; padding: 14px 18px; } .datos div { padding: 7px 0; } .auto-minis .foto { height: 54px; } }
+@media (min-width: 861px) { .acta div { padding: 8px 0; font-size: 14px; line-height: 1.4; } }
