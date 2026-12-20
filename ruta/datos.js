@@ -165,11 +165,11 @@ const NOCHES_A = [
 ["Quelén Patagonia","h",91582,"8,1 en Booking, con 380 opiniones. Quedaba 1 pieza",0,{b:"quelen-patagonia"}],
 ["Nordic Patagonia","c",20000,"$10.000 por persona. Con cocina, ducha caliente y wifi. Precio por WhatsApp, 18 de diciembre",0,{w:"56923864392"}],
 ["Camping Los Ñires","c",20000,"$10.000 por persona según su web. Ducha caliente y refugio. Queda 11 km más al sur",0,{w:"56992165009",u:"https://campinglosnires.cl"}]]},
-{id:"tranquilo",l:"Río Tranquilo",f:"27 dic",n:1,ini:"2026-12-27",fin:"2026-12-28",pt:[-72.6742,-46.624],mix:"h",urge:1,nota:"En Booking ya no quedaba nada en el pueblo mismo.",op:[
-["Tiny house en Río Chirifo","h",32000,"Desde $32.000 según su web. Cama matrimonial, cocina compartida y ducha caliente. Son solo 3",0,{w:"56944577259",u:"https://www.campingriochirifo.cl"}],
+{id:"tranquilo",l:"Río Tranquilo",f:"27 dic",n:1,ini:"2026-12-27",fin:"2026-12-28",pt:[-72.6742,-46.624],mix:"h",urge:1,nota:"Río Chirifo tiene cupo en las tiny house. En Booking no quedaba nada en el pueblo.",op:[
+["Tiny house en Río Chirifo","h",32000,"Para lxs dos. Comedor, ducha caliente, luz y wifi. Tienen cupo. Son solo 3",0,{w:"56944577259",u:"https://www.campingriochirifo.cl"}],
 ["Departamentos La Vasca","h",99700,"7,7 en Booking. Estudio entero con vista al lago. Quedaba 1",0,{b:"departamentos-la-vasca"}],
 ["Vista Catedral","h",119000,"8,9 en Booking, con desayuno y vista al lago. Revisar a cuánto queda del pueblo. Quedaba 1",0,{b:"vista-catedral"}],
-["Camping Río Chirifo, con techo","c",16000,"$8.000 por persona, publicado para 2026. Al aire libre son $7.000. Cocina, comedor y ducha caliente",0,{w:"56944577259",u:"https://carretera-austral.cl/producto/camping-rio-chirifo-en-puerto-rio-tranquilo/",m:"Camping Río Chirifo Puerto Río Tranquilo"}],
+["Camping Río Chirifo, con techo","c",16000,"$8.000 por persona, publicado para 2026. Al aire libre son $7.000, confirmado por WhatsApp. Comedor, ducha caliente, luz y wifi",0,{w:"56944577259",u:"https://carretera-austral.cl/producto/camping-rio-chirifo-en-puerto-rio-tranquilo/",m:"Camping Río Chirifo Puerto Río Tranquilo"}],
 ["Camping Lerún","c",20000,"4,6 en Google, el mejor evaluado del pueblo",1,{w:"56967974430"}]]},
 {id:"cochrane",l:"Cochrane",f:"28 y 29 dic",n:2,ini:"2026-12-28",fin:"2026-12-30",pt:[-72.573,-47.254],mix:"h",nota:"Dos noches. Queda a 40 minutos de Lagunas Altas.",op:[
 ["Hostal Refugio Gaucho","h",39000,"9,7 en Booking. Desayuno, baño compartido y se cancela gratis",0,{b:"habitacion-hostal-refugio-gaucho"}],
@@ -177,7 +177,8 @@ const NOCHES_A = [
 ["Camping Aquasol","c",16000,"4,7 en Google. $8.000 por persona, publicado para 2026. Cocina, ducha caliente y sitios con techo, a 3 km del pueblo",0,{w:"56988947540",u:"https://carretera-austral.cl/producto/camping-en-cochrane/"}],
 ["Camping Calafate","c",20000,"4,8 en Google, con 352 opiniones. En el pueblo. No publica precio",1,{m:"Camping Calafate Cochrane"}]]},
 {id:"tortel",l:"Caleta Tortel",f:"30 dic",n:1,ini:"2026-12-30",fin:"2026-12-31",pt:[-73.533,-47.796],mix:"h",urge:1,nota:"Booking no mostró nada. Se reserva por WhatsApp.",op:[
-["Costanera Tortel Hostel","h",50000,"5,0 en Google. En el centro, con desayuno y cocina. No publica precio",1,{w:"56997790187",u:"https://costaneratortel.cl"}],
+["Costanera Tortel, pieza compartida","h",50000,"5,0 en Google. $25.000 por persona en pieza de cuatro camas. Desayuno, cocina, sábanas y toallas. En el centro. Tienen cupo",0,{w:"56997790187",u:"https://costaneratortel.cl",m:"Costanera Tortel Hostel"}],
+["Costanera Tortel, pieza privada","h",70000,"$35.000 por persona. La pieza es solo para ustedes, con baño compartido, desayuno y cocina. Tienen cupo",0,{w:"56997790187",u:"https://costaneratortel.cl",m:"Costanera Tortel Hostel"}],
 ["Natureza","h",50000,"5,0 en Google. En Rincón Bajo, cerca de donde queda el auto. No publica precio",1,{w:"56977646934"}],
 ["Hospedaje Porvenir","h",40000,"$20.000 por persona, con cocina. A 25 minutos a pie del centro, o bote taxi. Preguntar si el desayuno va incluido",0,{w:"56976521937",u:"https://carretera-austral.cl/producto/cabana-y-hospedaje-en-caleta-tortel/"}],
 ["Hospedaje Albita","h",48000,"4,7 en Google. $24.000 por persona con desayuno, válido hasta el 30 de enero. A 25 minutos a pie del centro. Sin cocina",0,{w:"56998188974",u:"https://www.viajeroaustral.com/tours/hospedaje-albita-caleta-tortel"}],
@@ -318,7 +319,7 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["Hostal Refugio Gaucho","h",46410,"9,7 en Booking. Desayuno, baño compartido y se cancela gratis. Quedaba 1",0,{b:"habitacion-hostal-refugio-gaucho"}],
 ["SURí refugios Aquasol","h",41650,"8,6 en Booking. Se cancela gratis. Quedaban 5",0,{b:"suri-refugios-aquasol-carretera-austral-cochrane"}],
 ...nA("cochrane").op.filter(o=>o[1]==="c")]},
-{...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Es feriado y Booking no tiene nada. Se reserva por WhatsApp, y suelen pedir 50%."},
+{...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Costanera tiene cupo. Hasta el martes 22 se anula gratis."},
 {...nA("ohiggins"),id:"ohigginsB",f:"2 ene",n:1,ini:"2027-01-02",fin:"2027-01-03",nota:"El Mosco y Tierra Paraíso tienen espacio. En el camping no hace falta reservar.",op:[
 ["Refugio Los Pioneros","h",33000,"5,0 en Google. Refugio para dos, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/",m:"Albergue y Camping Los Pioneros Villa O'Higgins"}],
 ["Departamento Los Leones 2","h",82305,"9,7 en Booking, impuestos incluidos. Entero, con cocina",0,{b:"los-leones-apartment-2-in-villa-o-higgins"}],
@@ -334,7 +335,7 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["SURí refugios Aquasol","h",41650,"8,6 en Booking. Se cancela gratis. Quedaba 1",0,{b:"suri-refugios-aquasol-carretera-austral-cochrane"}],
 ...nA("cochrane2").op.filter(o=>o[1]==="c")]},
 {id:"bertrandB",l:"Puerto Bertrand",f:"4 ene",n:1,ini:"2027-01-04",fin:"2027-01-05",pt:[-72.803,-46.998],mix:"c",nota:"El rafting sale del mismo camping. Con techo, Bertrand es caro.",op:[
-["Camping Centro Las Lengas","c",20000,"Sitios amplios, ducha caliente y food truck. No publica precio",1,{w:"56932207603",u:"https://raftingriobaker.cl/camping-en-puerto-bertrand/"}],
+["Camping Centro Las Lengas","c",25000,"$25.000 el sitio para lxs dos. Con techo, luz, enchufes, agua, mesón, parrilla y ducha caliente. Tienen cupo",0,{w:"56932207603",u:"https://raftingriobaker.cl/camping-en-puerto-bertrand/"}],
 ["Quedarse en Cochrane, Refugio Gaucho","h",46410,"9,7 en Booking. Hay que salir a las 8:30 al rafting",0,{b:"habitacion-hostal-refugio-gaucho",m:"Hostal Refugio Gaucho Cochrane"}],
 ["Domos Las Lengas","h",142800,"8,5 en Booking, impuestos incluidos. Se cancela gratis",0,{b:"domos-centro-las-lengas"}]]},
 {id:"castilloB2",l:"Cerro Castillo, de vuelta",f:"5 y 6 ene",n:2,ini:"2027-01-05",fin:"2027-01-07",pt:[-72.1636,-46.1208],mix:"h",nota:"Dos noches. En el pueblo mismo, a 6,5 km del sendero a Laguna Duff.",op:[
@@ -352,11 +353,11 @@ const CONSULTAS = {
 "56942617410":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
 "56966321984":["Respondieron el 20 de diciembre. Se reserva con el 50%, y lo devuelven si anulan más de 48 horas antes",1],
 "56988914994":["Respondieron el 20 de diciembre: tienen espacio para el 2 y no hace falta reservar",1],
-"56997790187":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
+"56997790187":["Respondieron el 20 de diciembre. Se paga el 100% por adelantado, y se anula gratis hasta 10 días antes",1],
 "56978973626":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
-"56944577259":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
+"56944577259":["Respondieron el 20 de diciembre: hay tiny house para el 27. No dijeron cómo se reserva",1],
 "56988947540":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
-"56932207603":["Les preguntamos el 20 de diciembre, por el camping y el rafting. Falta que respondan",0],
+"56932207603":["Respondieron el 20 de diciembre: tienen espacio en el camping para el 4",1],
 "56988260064":["Les preguntamos el 20 de diciembre. Falta que respondan y que confirmen que es el número del camping",0]};
 /* Checklist. [título, nota, ítems [id, texto], 1 si cada unx lleva lo suyo] */
 const CHECK = [
@@ -372,16 +373,16 @@ const CHECK = [
 ["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]]];
 /* Por reservar, en orden. Las que parten con n- salen de NOCHES_B. [id, qué, detalle, link, botón] */
 const LISTA = [
-['n-ohigginsB'],
 ['n-tortelB'],
 ['n-tranquilo'],
+['n-ohigginsB'],
 ['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
 ['n-castillo'],
 ['n-cochraneB'],
 ['salfa','Salfa: confirmar pago, garantía y barcazas','600 360 3200. Preguntar también por ripio, parabrisas y con cuánta bencina se devuelve','tel:6003603200','Llamar'],
 ['lagunasB','Entradas Lagunas Altas, jueves 31','$5.200 por persona, sin devolución. Preguntar si el 31 cierran antes','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
 ['muertosB','Bote a la Isla de los Muertos, sábado 2, 9:00','$36.000 por persona. Sale con 5 personas, y se anula gratis hasta 3 días antes','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
-['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona. El 20 de diciembre preguntamos si hay cupo: esperar la respuesta antes de pagar','https://raftingriobaker.cl','Reservar'],
+['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Falta que confirmen el cupo de las 10:00','https://raftingriobaker.cl','Reservar'],
 ['n-castilloB2'],
 ['n-chilechicoB'],
 ['jeiniB','Entradas Jeinimeni, martes 29','$5.200 por persona, sin devolución. Confirmar el horario de diciembre','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
@@ -389,4 +390,4 @@ const LISTA = [
 ['n-bertrandB'],
 ['tamangoB','Entradas Tamango, lunes 4','$5.500 por persona, sin devolución. Mejor cuando ya estén de vuelta en Cochrane','https://www.pasesparques.cl/es/cochrane-295/parque-nacional-patagonia-sector-tamango-3429','Comprar'],
 ['duffB','Pase Parque Cerro Castillo, miércoles 6','$17.750 por persona. Mejor cuando sepan cómo viene el clima','https://www.senderospncc.cl/products/entrada-1-dia','Comprar']];
-const URGE=`<strong class="urg">Lo más urgente es Tortel y Río Tranquilo.</strong> El 20 de diciembre les preguntamos a nueve lugares, y en O'Higgins ya hay espacio: en El Mosco, con reserva, y en el camping Tierra Paraíso, sin reservar. Si el resto no contesta el lunes 21, conviene llamar.`;
+const URGE=`<strong class="urg">Lo más urgente es Tortel.</strong> Costanera tiene cupo para el 1, y si reservan a más tardar el martes 22, todavía alcanzan a anular gratis. También hay espacio en Río Tranquilo, en O'Higgins y en Puerto Bertrand. Faltan cuatro respuestas.`;
