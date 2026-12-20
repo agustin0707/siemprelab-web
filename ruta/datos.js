@@ -319,7 +319,7 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["SURí refugios Aquasol","h",41650,"8,6 en Booking. Se cancela gratis. Quedaban 5",0,{b:"suri-refugios-aquasol-carretera-austral-cochrane"}],
 ...nA("cochrane").op.filter(o=>o[1]==="c")]},
 {...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Es feriado y Booking no tiene nada. Se reserva por WhatsApp, y suelen pedir 50%."},
-{...nA("ohiggins"),id:"ohigginsB",f:"2 ene",n:1,ini:"2027-01-02",fin:"2027-01-03",nota:"El Mosco confirmó que tiene cupo. Es lo primero que hay que cerrar.",op:[
+{...nA("ohiggins"),id:"ohigginsB",f:"2 ene",n:1,ini:"2027-01-02",fin:"2027-01-03",nota:"El Mosco y Tierra Paraíso tienen espacio. En el camping no hace falta reservar.",op:[
 ["Refugio Los Pioneros","h",33000,"5,0 en Google. Refugio para dos, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/",m:"Albergue y Camping Los Pioneros Villa O'Higgins"}],
 ["Departamento Los Leones 2","h",82305,"9,7 en Booking, impuestos incluidos. Entero, con cocina",0,{b:"los-leones-apartment-2-in-villa-o-higgins"}],
 ["El Mosco, baño compartido","h",60000,"4,8 en Google, con 304 opiniones. Dos camas y desayuno. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
@@ -351,7 +351,7 @@ const RUTA = {ida:["Aeropuerto Balmaceda","Coyhaique","Villa Cerro Castillo","Pu
 const CONSULTAS = {
 "56942617410":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
 "56966321984":["Respondieron el 20 de diciembre. Se reserva con el 50%, y lo devuelven si anulan más de 48 horas antes",1],
-"56988914994":["Respondieron el 20 de diciembre con el precio. Falta que confirmen el cupo del 2 y cómo se reserva",1],
+"56988914994":["Respondieron el 20 de diciembre: tienen espacio para el 2 y no hace falta reservar",1],
 "56997790187":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
 "56978973626":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
 "56944577259":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
@@ -389,4 +389,4 @@ const LISTA = [
 ['n-bertrandB'],
 ['tamangoB','Entradas Tamango, lunes 4','$5.500 por persona, sin devolución. Mejor cuando ya estén de vuelta en Cochrane','https://www.pasesparques.cl/es/cochrane-295/parque-nacional-patagonia-sector-tamango-3429','Comprar'],
 ['duffB','Pase Parque Cerro Castillo, miércoles 6','$17.750 por persona. Mejor cuando sepan cómo viene el clima','https://www.senderospncc.cl/products/entrada-1-dia','Comprar']];
-const URGE=`<strong class="urg">Lo más urgente es Villa O'Higgins, Tortel y Río Tranquilo.</strong> El 20 de diciembre les preguntamos a nueve lugares, y ya respondieron dos de O'Higgins: El Mosco y Tierra Paraíso. Si el resto no contesta el lunes 21, conviene llamar.`;
+const URGE=`<strong class="urg">Lo más urgente es Tortel y Río Tranquilo.</strong> El 20 de diciembre les preguntamos a nueve lugares, y en O'Higgins ya hay espacio: en El Mosco, con reserva, y en el camping Tierra Paraíso, sin reservar. Si el resto no contesta el lunes 21, conviene llamar.`;
