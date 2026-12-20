@@ -8,6 +8,9 @@ const ruta=g=>`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=
 const lugar=m=>'https://www.google.com/maps/search/?api=1&query='+(Array.isArray(m)?m.join('%2C'):CH(m));
 const num=d=>d.f.split(' ')[1],sem=d=>d.f.split(' ')[0],SEM={lun:'lunes',mar:'martes',mié:'miércoles',jue:'jueves',vie:'viernes',sáb:'sábado',dom:'domingo'};
 const FL='<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',FI='<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const IC={carpa:'M3 20L12 4l9 16zM9 20l3-6 3 6',olla:'M5 10h14v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM2 10h20M9 6V3M15 6V3',mochila:'M6 9a6 6 0 0 1 12 0v12H6zM9 3.4V2h6v1.4M9 21v-7h6v7',cerro:'M2 20L9 7l4 7 3-4 6 10z',botiquin:'M4 7h16v13H4zM9 7V4h6v3M12 10.5v6M9 13.5h6',avion:'M2 12l20-8-7 17-4-7zM11 14l11-10',fecha:'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4',auto:'M3 16v-4l3-5h10l4 5h1v4zM7 18.5v.01M17 18.5v.01M3 12h17',carro:'M3 4h3l2 11h10l2-8H7M9 19.5v.01M17 19.5v.01',lluvia:'M7 14a4 4 0 0 1 .5-8A5 5 0 0 1 17 7.5a3.3 3.3 0 0 1 0 6.5zM8 17l-1 3M12 17l-1 3M16 17l-1 3',kayak:'M2 14c5 4 15 4 20 0-5-1.4-15-1.4-20 0zM6 20L18 5',barco:'M3 14h18l-3 6H6zM7 14V9h9v5M11 9V5',reloj:'M12 3a9 9 0 1 0 .01 0M12 7v5l3 2',bencina:'M5 21V4h9v17M3 21h13M8 8h3M14 11h3v6a1.5 1.5 0 0 0 3 0V9l-3-3',plata:'M2 6h20v12H2zM12 9a3 3 0 1 0 .01 0M6 12v.01M18 12v.01',obras:'M3 20l4-6h5l4 6zM11 10l6-7M15 2l5 4',fono:'M6 3h3l2 5-2.5 2a12 12 0 0 0 5.500 5.500L16 13l5 2v3c0 2-1 3-3 3C10 21 3 14 3 6c0-2 1-3 3-3z',mapa:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',ripio:'M3 21L10 3h4l7 18M12 6v3M12 12v3M12 18v3',cama:'M3 5v15M3 16h18M21 20v-6a3 3 0 0 0-3-3H10v5M6.500 11.500v.01',entrada:'M3 7h18v3.500a2 2 0 0 0 0 4V18H3v-3.500a2 2 0 0 0 0-4zM14 8v.01M14 12v.01M14 16v.01'};
+const ico=n=>`<svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+$$('[data-ic]').forEach(s=>s.innerHTML=`<path d="${IC[s.dataset.ic]}"/>`);
 /* Cuenta regresiva: el día local contra el 26 de diciembre */
 const hoy=new Date(),dias=Math.round((new Date(2026,11,26)-new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()))/864e5),enViaje=dias<=0&&dias>-DIAS.length;
 $('#cuenta').innerHTML=dias>0?`<b>${dias}</b>${dias===1?'día para partir':'días para partir'}`:enViaje?`<b>${1-dias}</b>de ${DIAS.length} días de viaje`:'Ya volvieron';
@@ -77,15 +80,22 @@ const enlaces=(n,o)=>{const e=o[5],a=[],[,m1,d1]=n.ini.split('-'),[,m2,d2]=n.fin
   if(e.w)a.push(CONSULTAS[e.w]?lnk('https://wa.me/'+e.w,'WhatsApp'):lnk(`https://wa.me/${e.w}?text=${encodeURIComponent(`Hola, ¿tienen espacio para 2 personas ${o[1]==='c'?'en carpa':'en pieza'}, llegando el ${+d1} de ${mes(m1)} y saliendo el ${+d2} de ${mes(m2)}? Andamos en auto. ¿Cuánto sale por noche y cómo se reserva?`)}`,'WhatsApp'));
   if(e.u)a.push(lnk(e.u,'Su página'));a.push(lnk(lugar(e.m||`${o[0].split(',')[0].replace('Tiny house en','Camping').replace('Tiendas de','Refugio')} ${n.l.split(',')[0]}`),'Maps'));return a.join('')};
 const opcion=(n,o)=>{const i=n.op.indexOf(o),si=elegida(n)===o,c=CONSULTAS[o[5].w];return`<div class="opc ${si?'si':''}"><button class="op" id="b-${n.id}-${i}" data-c="dormir-${n.id}" data-v="${o[0]}" aria-pressed="${si}"><i></i><span>${si?'<em>Elegida</em>':o===reco(n)?'<em>Recomendada</em>':''}${o[0]}<small>${o[3]}</small></span><b>${o[4]?'~':''}${plata(o[2])}</b></button>${c?`<p class="cons ${c[1]?'ya':''}">${c[0]}.</p>`:''}<div class="lk">${enlaces(n,o)}</div></div>`};
-$('#noches').innerHTML=NOCHES.map(n=>`<section class="noche" id="n-${n.id}"><header><h3>${n.l}</h3><b>${n.f}, ${n.n===1?'1 noche':n.n+' noches'}</b></header><p class="${n.urge?'urg':'sub'}">${n.nota}</p><div class="top"></div><details><summary></summary><div></div></details></section>`).join('');
+const FN={castillo:'cerro-castillo-1',tranquilo:'capillas-marmol-6',chilechicoB:'chile-chico-4',cochraneB:'cochrane-2',tortelB:'tortel-7',ohigginsB:'villa-ohiggins-8',cochrane2B:'cochrane-1',bertrandB:'puerto-bertrand-3',castilloB2:'cerro-castillo-6'};
+FN.tortelB='tortel-5';
+$('#noches').innerHTML=NOCHES.map(n=>`<section class="noche" id="n-${n.id}"><header><img src="fotos/c/${FN[n.id]}.jpg" alt="" loading="lazy"><b>${n.f}<span>${n.n===1?'1 noche':n.n+' noches'}</span></b><h3>${n.l}</h3></header><div class="cu"><p class="${n.urge?'urg':'sub'}">${n.nota}</p><div class="top"></div><details><summary></summary><div></div></details></div></section>`).join('');
+/* Estrellas fijas y campamento: una carpa o cabaña por noche, que se prende al elegirla */
+$('#astros').innerHTML=Array.from({length:110},(_,i)=>[(i*397)%1440,(i*i*31+i*57)%230+6,i%3]).filter(([x,y])=>(x>720||y<46)&&Math.hypot(x-1185,y-95)>60).map(([x,y,k])=>`<circle class="e${k}" cx="${x}" cy="${y}" r="${[1,1.6,2.1][k]}"/>`).join('');
+const CARPA='<path class="luz" d="M6 42L30 8l24 34z"/><path class="osc" d="M30 8l24 34H40z"/><path class="pta" d="M30 18l7 24H23z"/>',CASA='<path class="luz" d="M11 22h38v20H11z"/><path class="osc" d="M5 24L30 6l25 18z"/><path class="pta" d="M26 28h8v14h-8zM15 27h7v7h-7zM38 27h7v7h-7z"/>';
+let campo='';
+function pintarCampo(){const f=NOCHES.map(n=>`<span>${Array(n.n).fill(`<svg viewBox="0 0 60 44" class="${elegida(n)?'si':''}">${cama(n)[1]==='c'?CARPA:CASA}</svg>`).join('')}</span>`).join('');if(f!==campo){campo=f;$('#fila').innerHTML=f}}
 const firma={};
-function pintarNoches(){for(const n of NOCHES){const t=cama(n),f=t[0]+!!elegida(n)+modo();if(firma[n.id]===f)continue;firma[n.id]=f;const s=$('#n-'+n.id),resto=n.op.filter(o=>o!==t),orden=[['h','Hostal o cabaña'],['c','Camping']];if(t[1]==='c')orden.reverse();
+function pintarNoches(){pintarCampo();for(const n of NOCHES){const t=cama(n),f=t[0]+!!elegida(n)+modo();if(firma[n.id]===f)continue;firma[n.id]=f;const s=$('#n-'+n.id);s.classList.toggle('lista',!!elegida(n));const resto=n.op.filter(o=>o!==t),orden=[['h','Hostal o cabaña'],['c','Camping']];if(t[1]==='c')orden.reverse();
   s.querySelector('.top').innerHTML=opcion(n,t);s.querySelector('summary').innerHTML=`Ver ${resto.length} opciones más, desde ${plata(Math.min(...resto.map(o=>o[2])))}${FL}`;
   s.querySelector('details div').innerHTML=orden.map(([k,T])=>{const r=resto.filter(o=>o[1]===k);return r.length?`<h4>${T}</h4>${r.map(o=>opcion(n,o)).join('')}`:''}).join('')}}
 $('#urge').innerHTML=URGE;
 /* Plata, construida una vez para que las barras se muevan */
 const FILAS={auto:['Auto','13 días, la mitad'],com:['Comida',''],pan:['Panoramas','kayak, bote, rafting y parques'],ben:['Bencina','la mitad'],dor:['Dormir','12 noches']};
-$('#barras').innerHTML=Object.entries(FILAS).map(([c,f])=>`<div class="bar" id="f-${c}"><span>${f[0]}<small>${f[1]}</small></span><i></i><b></b></div>`).join('');
+$('#barras').innerHTML=Object.entries(FILAS).map(([c,f])=>`<div class="bar" id="f-${c}"><span>${f[0]}<small>${f[1]}</small></span><b></b></div>`).join('');
 const botones=(O,c,p)=>Object.entries(O).map(([v,t])=>`<button id="${p}-${v}" data-c="${c}" data-v="${v}">${Array.isArray(t)?t[0]:t}</button>`).join('');
 $('#modos').innerHTML=botones(MODOS,'modo','m');$('#comidas').innerHTML=botones(COSTO.comida,'comida','o');
 let mostrado=0,cuenta=0;
@@ -94,20 +104,23 @@ function costoDia(){const d=DIAS[act];if(!d)return;const n=d.noche&&NS[d.noche],
   $('#costodia').innerHTML=`<strong>Este día, ~${mil(com+b+g+d.act)} por persona, sin el arriendo del auto.</strong> Comida ${mil(com)}${b?`, cama ${mil(b)}`:''}, bencina ${mil(g)}${d.act?`, panoramas ${mil(d.act)}`:''}.`;
   if(n)$('#camadia').textContent=elegida(n)?`Dormir: ${elegida(n)[0]}`:`Dónde dormir en ${n.l.split(',')[0]}`}
 /* Listas, también construidas una vez */
-$('#lista').innerHTML=LISTA.map(([id,t,s,u,b])=>{const n=id.startsWith('n-')&&NS[id.slice(2)];return`<li><label><input type="checkbox" id="l-${id}" data-k="listo-${id}"><span><span class="tx">${n?`Dormir en ${n.l}, ${n.f}`:t}</span><small>${n?'':s}</small></span></label><a class="btn" href="${n?'#'+id:u}" ${!n&&u[0]==='h'?'target="_blank" rel="noopener"':''}>${n?'Ver opciones':b}</a></li>`}).join('');
+const tipo=id=>id.startsWith('n-')?'cama':id==='salfa'?'auto':/^(kayak|muertos|rafting)/.test(id)?'kayak':'entrada';
+$('#lista').innerHTML=LISTA.map(([id,t,s,u,b])=>{const n=id.startsWith('n-')&&NS[id.slice(2)],k=tipo(id),d=n?+n.ini.slice(8):+((/[a-zé]+ (\d+)/.exec(t)||[])[1]||26);return`<li class="t-${k}"><div class="talon">${ico(k)}<b>${d}</b>${d>20?'dic':'ene'}</div><div class="cpo"><label><span><em>Lo próximo</em><strong>${n?`Dormir en ${n.l}`:t}</strong><small>${n?'':s}</small></span><input type="checkbox" id="l-${id}" data-k="listo-${id}"></label><a class="btn" href="${n?'#'+id:u}" ${!n&&u[0]==='h'?'target="_blank" rel="noopener"':''}>${n?'Ver opciones':b}</a><span class="sello" aria-hidden="true">Listo</span></div></li>`}).join('');
 const ck=(id,t,c='',x='')=>`<label class="${c}"><input type="checkbox" id="q-${id}" data-k="listo-eq-${id}" ${x?`aria-label="${x}"`:''}><span class="${c?'':'tx'}">${t}</span></label>`;
-$('#grupos').innerHTML='<p class="fin">No falta nada. Solo queda partir.</p>'+CHECK.map(([t,nota,it,dos])=>`<section class="gru ${dos?'du':''}"><h3>${t}<small></small></h3>${nota?`<p class="sub">${nota}</p>`:''}<ul>${it.map(([id,x])=>dos?`<li class="par"><span><span class="tx">${x}</span></span>${ck(id+'-a','Agus','ag',x+', Agus')}${ck(id+'-j','Jo','jo',x+', Jo')}</li>`:`<li>${ck(id,x)}</li>`).join('')}</ul></section>`).join('');
-$('#filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#grupos').dataset.f=b.dataset.f;$$('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));pintarListas()};
+const CI=['carpa','olla','mochila','cerro','botiquin','avion','fecha','auto','carro','carro'],ancho=matchMedia('(min-width:861px)').matches;
+$('#grupos').innerHTML='<p class="fin">No falta nada. Solo queda partir.</p>'+CHECK.map(([t,nota,it,dos],i)=>`<details class="gru ${dos?'du':''}" ${ancho||!i?'open':''}><summary><span class="ci c${i%5}">${ico(CI[i])}</span><h3>${t}</h3><small></small></summary>${nota?`<p class="sub">${nota}</p>`:''}<ul>${it.map(([id,x])=>dos?`<li class="par"><span><span class="tx">${x}</span></span>${ck(id+'-a','Agus','ag',x+', Agus')}${ck(id+'-j','Jo','jo',x+', Jo')}</li>`:`<li>${ck(id,x)}</li>`).join('')}</ul></details>`).join('');
+$('#filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#grupos').dataset.f=b.dataset.f;if(b.dataset.f!=='todo')$$('.gru').forEach(g=>g.open=true);$$('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));pintarListas()};
 function pintarListas(){$$('input[data-k]').forEach(i=>i.checked=est[i.dataset.k]===true);$$('#lista li').forEach((l,j)=>{const id=LISTA[j][0],n=id.startsWith('n-')&&NS[id.slice(2)];l.classList.toggle('ok',hay(id));if(n)l.querySelector('small').textContent=elegida(n)?elegida(n)[0]:`Falta elegir. Recomendada: ${reco(n)[0]}`});
+  const pr=$$('#lista li'),sig=pr.findIndex(l=>!l.classList.contains('ok'));pr.forEach((l,i)=>l.classList.toggle('sig',i===sig));$('#van').innerHTML=`<b>${pr.filter(l=>l.classList.contains('ok')).length}</b> de ${pr.length} listas`;
   const f=$('#grupos').dataset.f,q=f==='a'?'.ag input':f==='j'?'.jo input':'input';let si=0,todo=0;
-  $$('.gru').forEach(g=>{const I=[...g.querySelectorAll(q)],ya=I.filter(i=>i.checked).length;if(!I.length)return;si+=ya;todo+=I.length;g.classList.toggle('ok',ya===I.length);g.querySelector('small').textContent=`${ya} de ${I.length}`;g.querySelectorAll('li').forEach(l=>l.classList.toggle('ok',[...l.querySelectorAll(q)].every(i=>i.checked)))});
-  $('#avance b').textContent=si;$('#avance span').textContent=` de ${todo} cosas listas`;$('#tira i').style.setProperty('--v',si/todo)}
+  $$('.gru').forEach(g=>{const I=[...g.querySelectorAll(q)],ya=I.filter(i=>i.checked).length;if(!I.length)return;si+=ya;todo+=I.length;g.classList.toggle('ok',ya===I.length);g.querySelector('summary small').textContent=`${ya} de ${I.length}`;g.querySelectorAll('li').forEach(l=>l.classList.toggle('ok',[...l.querySelectorAll(q)].every(i=>i.checked)))});
+  $('#avance b').textContent=si;$('#avance span').textContent=` de ${todo} cosas listas`;$('#lleno').style.transform=`translateY(${260*(1-si/todo)}px)`}
 function pintar(){const foco=document.activeElement?.id;pintarNoches();
-  const ya=NOCHES.reduce((a,n)=>a+(elegida(n)?n.n:0),0),com=COSTO.comida[comida()][1],V={auto:COSTO.auto/2,com:com*DIAS.length,pan:DIAS.reduce((a,d)=>a+d.act,0),ben:bencina(kms(DIAS)),dor:NOCHES.reduce((a,n)=>a+cama(n)[2]*n.n,0)/2},mx=Math.max(...Object.values(V));
-  for(const c in V){$(`#f-${c} i`).style.width=V[c]/mx*100+'%';$(`#f-${c} b`).textContent=mil(V[c])}$('#f-com small').textContent=plata(com)+' al día';contar(Object.values(V).reduce((a,b)=>a+b));
+  const ya=NOCHES.reduce((a,n)=>a+(elegida(n)?n.n:0),0),com=COSTO.comida[comida()][1],V={auto:COSTO.auto/2,com:com*DIAS.length,pan:DIAS.reduce((a,d)=>a+d.act,0),ben:bencina(kms(DIAS)),dor:NOCHES.reduce((a,n)=>a+cama(n)[2]*n.n,0)/2};
+  for(const c in V){$('#f-'+c).style.flexGrow=V[c]/1000;$(`#f-${c} b`).textContent=mil(V[c])}$('#f-com small').textContent=plata(com)+' al día';contar(Object.values(V).reduce((a,b)=>a+b));
   $('#base').textContent=ya===12?'Con lo que eligieron para dormir.':ya?`Con ${ya} de 12 noches elegidas, y el resto según la opción de abajo.`:'Todavía no eligen dónde dormir, así que usa la opción de abajo.';
   for(const[c,v]of[['modo',modo()],['comida',comida()]])$$(`[data-c=${c}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  $('#suma').innerHTML=`<span class="pips" aria-hidden="true">${NOCHES.flatMap(n=>Array(n.n).fill(`<i class="${elegida(n)?'si':''}"></i>`)).join('')}</span><span><strong>${ya} de 12 noches elegidas.</strong> Toquen una opción para elegirla, y de nuevo para sacarla.</span>`;
+  $('#suma').innerHTML=`<b>${ya}</b><span><strong>de 12 noches elegidas.</strong> Toquen una opción y se prende su luz.</span>`;
   costoDia();pintarListas();if(foco&&document.activeElement?.id!==foco)document.getElementById(foco)?.focus({preventScroll:true})}
 /* Avisos y versión compartida. El link lleva todo después del #, no pasa por ningún servidor */
 let reloj;const avisar=(t,B=[],ms=4000)=>{const a=$('#aviso');a.textContent=t;B.forEach(([x,f])=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{a.classList.remove('si');f()};a.append(b)});a.classList.add('si');clearTimeout(reloj);if(ms)reloj=setTimeout(()=>a.classList.remove('si'),ms)};
@@ -124,11 +137,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dia-"]
   if(b.dataset.i)return verDia(+b.dataset.i,!!b.dataset.ir||$('#viaje').getBoundingClientRect().top<0);
   if(b.dataset.foto){foto(+b.dataset.foto);return visor.showModal()}
   if(b.dataset.c)poner(b.dataset.c,b.dataset.c.startsWith('dormir-')&&est[b.dataset.c]===b.dataset.v?null:b.dataset.v)});
-document.addEventListener('change',e=>{const c=e.target.dataset.k;if(c)poner(c,e.target.checked||null)});
+document.addEventListener('change',e=>{const c=e.target.dataset.k;if(c)poner(c,e.target.checked||null);if(c?.startsWith('listo-eq-')&&e.target.checked&&!quieto)$('#mochi').animate([{transform:'none'},{transform:'translateY(-8px) rotate(-2deg)'},{transform:'none'}],{duration:320,easing:'ease-out'})});
 addEventListener('hashchange',porHash);addEventListener('popstate',porHash);
 const enl=$$('#nav a'),secs=enl.map(a=>$(a.getAttribute('href')));let cual=-1;
 const mirar=()=>{let j=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)j=i});if(j===cual)return;cual=j;enl.forEach((a,i)=>i===j?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(j>=0){const c=$('#nav .w'),a=enl[j];c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.offsetWidth/2,behavior:quieto?'auto':'smooth'})}};
 addEventListener('scroll',mirar,{passive:true});
+/* El autito avanza por la pista a medida que se baja */
+const pista=$('#pista'),autito=$('#autito');let turno=0;
+const rodar=()=>{turno=0;const b=pista.getBoundingClientRect();if(b.bottom<-50||b.top>innerHeight+50)return;const p=Math.min(1,Math.max(0,1-b.top/innerHeight));autito.style.transform=`translateX(${p*(b.width-autito.clientWidth)}px)`};
+if(quieto)autito.style.transform='translateX(30vw)';else addEventListener('scroll',()=>{turno=turno||requestAnimationFrame(rodar)},{passive:true});
 $('#cred').innerHTML='Fotos de Wikimedia Commons, achicadas: '+Object.entries(FOTOS).map(([f,x])=>`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]||f.replace(/-\d+$/,'').replace(/-/g,' ')}</a>, ${x[1].replace(/[<>&]/g,'')}, ${x[2]}`).join('; ')+'.';
 verDia(enViaje?-dias:0);pintar();mirar();porHash();
 /* Dónde se guarda: en la base si la página corre dentro de Claude, y si no en el aparato */
