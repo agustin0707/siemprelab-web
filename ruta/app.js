@@ -1,6 +1,8 @@
 /* Ruta Austral. Los datos están en datos.js, el trazado y los créditos en mapa.js. */
 {
 const DIAS=DIAS_B,NOCHES=NOCHES_B,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Un tono por día, inspirado en su paisaje. Tiñe la sección completa */
+const TONO=['#3f86b3','#2a5fae','#2f8d96','#148a80','#1a7fa3','#b5622a','#8a6234','#56705f','#7c7836','#5f7d3c','#178064','#2c5cab','#4b7a3c'];
 const NS=Object.fromEntries(NOCHES.map(n=>[n.id,n])),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const plata=n=>'$'+Math.round(n).toLocaleString('es-CL'),mil=n=>plata(Math.round(n/1000)*1000),lnk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const CH=x=>encodeURIComponent(x+(/Chile|Aysén/.test(x)?'':', Aysén, Chile'));
@@ -16,16 +18,21 @@ const hoy=new Date(),dias=Math.round((new Date(2026,11,26)-new Date(hoy.getFullY
 $('#cuenta').innerHTML=dias>0?`<b>${dias}</b>${dias===1?'día para partir':'días para partir'}`:enViaje?`<b>${1-dias}</b>de ${DIAS.length} días de viaje`:'Ya volvieron';
 /* Resumen */
 const PORT=['coyhaique-0','exploradores-1','capillas-marmol-0','chile-chico-0','confluencia-baker-5','parque-patagonia-5','tortel-9','villa-ohiggins-8','ripio-0','tamango','rafting','cerro-castillo-6','carretera-austral-2'];
-$('#comp').innerHTML=DIAS.map((d,i)=>`<a href="#dia-${num(d)}" class="${[2,5,7].includes(i)?'an':''}"><img src="fotos/c/${PORT[i]}.jpg" alt="" loading="lazy"><time><b>${num(d)}</b>${sem(d)} ${d.f.split(' ')[2]}</time><div><strong>${d.t}</strong><small>${d.noche?'Duermen en '+d.a:'Avión a las 13:58'}<br>${d.km} km, ${d.h}</small></div></a>`).join('');
+const kmax=Math.max(...DIAS.map(d=>d.km));
+$('#comp').innerHTML=DIAS.map((d,i)=>`<a href="#dia-${num(d)}" data-v="${i}" style="--tono:${TONO[i]};--k:${d.km/kmax*100}%"><time>${sem(d)} ${num(d)}</time><img src="fotos/c/${PORT[i]}.jpg" alt="" loading="lazy"><strong>${d.t}</strong><span>${d.noche?d.a:'Vuelo a Santiago'}</span><span>${d.km} km, ${d.h}</span></a>`).join('');
+/* La foto grande del índice cambia con la fila que se mira */
+$('#vista').innerHTML=DIAS.map((d,i)=>`<img src="fotos/c/${PORT[i]}.jpg" alt="" loading="lazy" class="${i?'':'si'}">`).join('');
+const mirarFila=e=>{const a=e.target.closest('a');if(a)$$('#vista img').forEach((m,i)=>m.classList.toggle('si',i==a.dataset.v))};
+$('#comp').addEventListener('pointerover',mirarFila);$('#comp').addEventListener('focusin',mirarFila);
 const kms=D=>D.reduce((a,d)=>a+d.km,0),bencina=km=>km/11*1650/2;
 const horas=Math.round(DIAS.reduce((a,d)=>a+(+(/(\d+) h/.exec(d.h)||[])[1]||0)*60+(+(/h (\d+)/.exec(d.h)||/^(\d+) min/.exec(d.h)||[])[1]||0),0)/60);
-$('#resumen').textContent=`${kms(DIAS).toLocaleString('es-CL')} km y unas ${horas} horas de auto en 13 días. Toquen un día para verlo completo.`;
+$('#resumen').innerHTML=`Trece días y ${kms(DIAS).toLocaleString('es-CL')} km hasta donde se acaba el camino, con unas ${horas} horas de auto en total.`.split(' ').map((p,i)=>`<span style="--i:${i}">${p}</span>`).join(' ');
 $('#gida').href=ruta(RUTA.ida);$('#gvuelta').href=ruta(RUTA.vuelta);
 /* Mapa: acerca al tramo del día y lo dibuja en el sentido del viaje */
 const K=47*Math.PI/180,k=200,X=o=>210+(o+72.6)*Math.cos(K)*k,Y=a=>(-45.43-a)*k,pts=c=>c.map(([o,a],i)=>(i?'L':'M')+X(o).toFixed(1)+' '+Y(a).toFixed(1)).join('');
 const PT=[['Balmaceda',-71.69,-45.916,1],['Coyhaique',-72.068,-45.571,-1],['Cerro Castillo',-72.164,-46.121,-1],['Río Tranquilo',-72.674,-46.624,-1],['Exploradores',-73.148,-46.514,-1,-10],['Chile Chico',-71.722,-46.541,-1,-14],['Jeinimeni',-72,-46.834,1],['Guadal',-72.704,-46.844,1,14],['Bertrand',-72.803,-46.998,-1],['Cochrane',-72.573,-47.254,1],['Tortel',-73.533,-47.796,-1,-12],["Villa O'Higgins",-72.56,-48.468,-1]];
 const mapa=$('#mapa'),TODO=[-20,-10,460,660];let vista=TODO,lejos=false,animo=0;
-mapa.innerHTML=GEO.lagos.map(l=>`<path d="${pts(l)}Z" fill="var(--agua)"/>`).join('')+[...new Set(DIAS.flatMap(d=>d.tr))].map(t=>`<path class="via" d="${pts(GEO.tramos[t])}"/>`).join('')+'<g id="hoy"></g>'+PT.map(([n,o,a])=>`<circle class="pt" cx="${X(o)}" cy="${Y(a)}"/><text>${n}</text>`).join('');
+mapa.innerHTML=GEO.lagos.map(l=>`<path d="${pts(l)}Z" fill="var(--agua)"/>`).join('')+[...new Set(DIAS.flatMap(d=>d.tr))].map(t=>`<path class="via" d="${pts(GEO.tramos[t])}"/>`).join('')+'<g id="hoy"></g>'+PT.map(([n,o,a])=>`<circle class="pt" cx="${X(o)}" cy="${Y(a)}"/><text>${n}</text>`).join('')+PT.map(([n,o,a])=>`<circle class="toca" data-p="${n}" cx="${X(o)}" cy="${Y(a)}"/>`).join('');
 const letras=[...mapa.querySelectorAll('text')];
 function poner0(v){vista=v;const r=mapa.getBoundingClientRect(),u=Math.max(v[2]/(r.width||400),v[3]/(r.height||500));mapa.setAttribute('viewBox',v.join(' '));mapa.style.setProperty('--u',u);
   letras.forEach((t,i)=>{const[,o,a,s,dy=0]=PT[i];t.setAttribute('x',X(o)+s*13*u);t.setAttribute('y',Y(a)+(4+dy)*u);t.setAttribute('text-anchor',s<0?'end':'start');
@@ -39,6 +46,9 @@ function dibujar(i){const d=DIAS[i];let cur=i?NS[DIAS[i-1].noche].pt:GEO.tramos.
   if(d.noche)h+=`<circle class="cama" style="--d:${t.toFixed(2)}s" cx="${X(NS[d.noche].pt[0])}" cy="${Y(NS[d.noche].pt[1])}"/>`;$('#hoy').innerHTML=h}
 $('#zoom').onclick=()=>{lejos=!lejos;$('#zoom').textContent=lejos?'Acercar al día':'Ver toda la ruta';volar(lejos?TODO:encuadre(DIAS[act]))};
 new ResizeObserver(()=>poner0(vista)).observe(mapa);
+/* Tocar un pueblo lleva al primer día en que pasan por ahí */
+const PUEBLO={Balmaceda:26,Coyhaique:26,'Cerro Castillo':26,'Río Tranquilo':27,Exploradores:27,'Chile Chico':28,Guadal:28,Jeinimeni:29,Bertrand:30,Cochrane:30,Tortel:1,"Villa O'Higgins":2};
+mapa.addEventListener('click',e=>{const p=e.target.dataset?.p;if(p)verDia(DIAS.findIndex(d=>+num(d)===PUEBLO[p]))});
 /* Días */
 const pie=f=>PIE[f]||FOTOS[f]?.[0]||'';
 const linea=x=>{if(x.c)return`<li class="cam"><div>${String(x.c[0]).replace('.',',')} km, ${x.c[1]}</div></li>`;const[h,t,s,e]=x;
@@ -47,11 +57,15 @@ const linea=x=>{if(x.c)return`<li class="cam"><div>${String(x.c[0]).replace('.',
 $('#ir').innerHTML=DIAS.map((d,i)=>`<button id="t-${num(d)}" data-i="${i}" aria-pressed="false" aria-label="${SEM[sem(d)]} ${num(d)}, ${d.t}">${sem(d)}<b>${num(d)}</b></button>`).join('');
 let act=-1;
 function verDia(i,ir){if(i<0||i>=DIAS.length)return;
-  if(i!==act){const d=DIAS[i],s=act<0?0:i>act?1:-1,paso=(j,T)=>DIAS[j]?`<button data-i="${j}" data-ir="1">${T==='Anterior'?FI:''}<span><small>${T}, ${sem(DIAS[j])} ${num(DIAS[j])}</small>${DIAS[j].t}</span>${T==='Siguiente'?FL:''}</button>`:'';act=i;
-    $('#dias').innerHTML=`<article class="dia" id="dia-${num(d)}" style="--s:${s}"><div class="cab"><time>${SEM[sem(d)]}<b>${num(d).padStart(2,'0')}</b>${d.f.split(' ')[2]==='ene'?'enero':'diciembre'}</time><div><h3>${d.t}</h3><p><strong>${d.de===d.a?d.a:`${d.de} a ${d.a}`}</strong>, ${d.km} km, ${d.h}</p><p>${d.d}</p></div></div><div class="fotos">${d.fotos.map((f,j)=>`<button class="foto" data-foto="${j}" aria-label="Agrandar foto${pie(f)?': '+pie(f):''}"><img src="fotos/${f}.jpg" alt="${pie(f)||d.t}">${pie(f)?`<span>${pie(f)}</span>`:''}</button>`).join('')}</div><div class="ley"><span><i style="background:var(--ac)"></i>Parada en el camino</span><span><i></i>Panorama</span><span><i style="border-radius:3px"></i>Dormir</span></div><ol class="hh">${d.l.map(linea).join('')}</ol><div class="pie"><p id="costodia"></p><div class="row">${d.noche?`<a class="btn" href="#n-${d.noche}" id="camadia"></a>`:''}<a class="btn" href="${ruta(d.g)}" target="_blank" rel="noopener">Ruta del día en Maps</a></div></div><div class="pasos">${paso(i-1,'Anterior')}${paso(i+1,'Siguiente')}</div></article>`;
+  if(i!==act){const d=DIAS[i],s=act<0?0:i>act?1:-1,paso=(j,T)=>DIAS[j]?`<button data-i="${j}" data-ir="1">${T==='Anterior'?FI:''}<span><small>${T}, ${sem(DIAS[j])} ${num(DIAS[j])}</small>${DIAS[j].t}</span>${T==='Siguiente'?FL:''}</button>`:'';act=i;$('#dia-a-dia').style.setProperty('--tono',TONO[i]);
+    $('#dias').innerHTML=`<article class="dia" id="dia-${num(d)}" style="--s:${s}"><div class="rot"><span>Día ${i+1} de ${DIAS.length}</span><span>${SEM[sem(d)]} ${+num(d)} de ${d.f.split(' ')[2]==='ene'?'enero':'diciembre'}</span><span>${d.km} km, ${d.h}</span></div><div class="cab"><h3>${d.t}</h3><p><strong>${d.de===d.a?d.a:`${d.de} a ${d.a}`}.</strong> ${d.d}</p></div><div class="fotos">${d.fotos.map((f,j)=>`<button class="foto" data-foto="${j}" aria-label="Agrandar foto${pie(f)?': '+pie(f):''}"><img src="fotos/${f}.jpg" alt="${pie(f)||d.t}">${pie(f)?`<span>${pie(f)}</span>`:''}</button>`).join('')}</div><div class="ley"><span><i class="p1"></i>Parada en el camino</span><span><i></i>Panorama</span><span><i class="p3"></i>Dormir</span></div><ol class="hh">${d.l.map(linea).join('')}</ol><div class="pie"><p id="costodia"></p><div class="row">${d.noche?`<a class="btn" href="#n-${d.noche}" id="camadia"></a>`:''}<a class="btn" href="${ruta(d.g)}" target="_blank" rel="noopener">Ruta del día en Maps</a></div></div><div class="pasos">${paso(i-1,'Anterior')}${paso(i+1,'Siguiente')}</div></article>`;
     $$('#ir button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const b=$('#ir').children[i],c=$('#ir');c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:quieto?'auto':'smooth'});
     dibujar(i);if(!lejos)s?volar(encuadre(d)):poner0(encuadre(d));costoDia()}
   if(ir)$('#viaje').scrollIntoView()}
+/* Cambiar de día deslizando, o con las flechas del teclado */
+let sx=0,sy=0,vale0=false;$('#dias').addEventListener('touchstart',e=>{vale0=!e.target.closest('.fotos');sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('#dias').addEventListener('touchend',e=>{if(!vale0)return;const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>70&&Math.abs(x)>Math.abs(y)*2)verDia(act+(x<0?1:-1),true)},{passive:true});
+addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||document.querySelector('dialog[open]')||/INPUT|SUMMARY/.test(e.target.tagName))return;const k={ArrowLeft:-1,ArrowRight:1}[e.key],b=$('#viaje').getBoundingClientRect();if(k&&b.top<innerHeight*.6&&b.bottom>innerHeight*.4)verDia(act+k,b.top<0)});
 /* Fotos en grande */
 const visor=$('#visor');let vi=0;
 function foto(j){const F=DIAS[act].fotos;vi=(j+F.length)%F.length;const im=visor.querySelector('img'),n=im.cloneNode();n.src=`fotos/${F[vi]}.jpg`;n.alt=pie(F[vi])||DIAS[act].t;im.replaceWith(n);visor.querySelector('p').textContent=`${n.alt} (${vi+1} de ${F.length})`;$('#vprev').hidden=$('#vnext').hidden=F.length<2}
@@ -84,7 +98,7 @@ const FN={castillo:'cerro-castillo-1',tranquilo:'capillas-marmol-6',chilechicoB:
 FN.tortelB='tortel-5';
 $('#noches').innerHTML=NOCHES.map(n=>`<section class="noche" id="n-${n.id}"><header><img src="fotos/c/${FN[n.id]}.jpg" alt="" loading="lazy"><b>${n.f}<span>${n.n===1?'1 noche':n.n+' noches'}</span></b><h3>${n.l}</h3></header><div class="cu"><p class="${n.urge?'urg':'sub'}">${n.nota}</p><div class="top"></div><details><summary></summary><div></div></details></div></section>`).join('');
 /* Estrellas fijas y campamento: una carpa o cabaña por noche, que se prende al elegirla */
-$('#astros').innerHTML=Array.from({length:110},(_,i)=>[(i*397)%1440,(i*i*31+i*57)%230+6,i%3]).filter(([x,y])=>(x>720||y<46)&&Math.hypot(x-1185,y-95)>60).map(([x,y,k])=>`<circle class="e${k}" cx="${x}" cy="${y}" r="${[1,1.6,2.1][k]}"/>`).join('');
+$('#astros').innerHTML=Array.from({length:110},(_,i)=>[(i*397)%1440,(i*i*31+i*57)%230+6,i%3]).filter(([x,y])=>(x>720||y<46)&&Math.hypot(x-1085,y-95)>60&&x<1380).map(([x,y,k])=>`<circle class="e${k}" cx="${x}" cy="${y}" r="${[1,1.6,2.1][k]}"/>`).join('');
 const CARPA='<path class="luz" d="M6 42L30 8l24 34z"/><path class="osc" d="M30 8l24 34H40z"/><path class="pta" d="M30 18l7 24H23z"/>',CASA='<path class="luz" d="M11 22h38v20H11z"/><path class="osc" d="M5 24L30 6l25 18z"/><path class="pta" d="M26 28h8v14h-8zM15 27h7v7h-7zM38 27h7v7h-7z"/>';
 let campo='';
 function pintarCampo(){const f=NOCHES.map(n=>`<span>${Array(n.n).fill(`<svg viewBox="0 0 60 44" class="${elegida(n)?'si':''}">${cama(n)[1]==='c'?CARPA:CASA}</svg>`).join('')}</span>`).join('');if(f!==campo){campo=f;$('#fila').innerHTML=f}}
@@ -95,7 +109,7 @@ function pintarNoches(){pintarCampo();for(const n of NOCHES){const t=cama(n),f=t
 $('#urge').innerHTML=URGE;
 /* Plata, construida una vez para que las barras se muevan */
 const FILAS={auto:['Auto','13 días, la mitad'],com:['Comida',''],pan:['Panoramas','kayak, bote, rafting y parques'],ben:['Bencina','la mitad'],dor:['Dormir','12 noches']};
-$('#barras').innerHTML=Object.entries(FILAS).map(([c,f])=>`<div class="bar" id="f-${c}"><span>${f[0]}<small>${f[1]}</small></span><b></b></div>`).join('');
+$('#barras').innerHTML=Object.entries(FILAS).map(([c,f])=>`<div class="bar" id="f-${c}"><span>${f[0]}<small>${f[1]}</small></span><i></i><b></b></div>`).join('');
 const botones=(O,c,p)=>Object.entries(O).map(([v,t])=>`<button id="${p}-${v}" data-c="${c}" data-v="${v}">${Array.isArray(t)?t[0]:t}</button>`).join('');
 $('#modos').innerHTML=botones(MODOS,'modo','m');$('#comidas').innerHTML=botones(COSTO.comida,'comida','o');
 let mostrado=0,cuenta=0;
@@ -117,7 +131,7 @@ function pintarListas(){$$('input[data-k]').forEach(i=>i.checked=est[i.dataset.k
   $('#avance b').textContent=si;$('#avance span').textContent=` de ${todo} cosas listas`;$('#lleno').style.transform=`translateY(${260*(1-si/todo)}px)`}
 function pintar(){const foco=document.activeElement?.id;pintarNoches();
   const ya=NOCHES.reduce((a,n)=>a+(elegida(n)?n.n:0),0),com=COSTO.comida[comida()][1],V={auto:COSTO.auto/2,com:com*DIAS.length,pan:DIAS.reduce((a,d)=>a+d.act,0),ben:bencina(kms(DIAS)),dor:NOCHES.reduce((a,n)=>a+cama(n)[2]*n.n,0)/2};
-  for(const c in V){$('#f-'+c).style.flexGrow=V[c]/1000;$(`#f-${c} b`).textContent=mil(V[c])}$('#f-com small').textContent=plata(com)+' al día';contar(Object.values(V).reduce((a,b)=>a+b));
+  const suma=Object.values(V).reduce((a,b)=>a+b);for(const c in V){$('#f-'+c).style.flexGrow=V[c]/1000;$(`#f-${c} b`).textContent=mil(V[c]);$(`#f-${c} i`).textContent=Math.round(V[c]/suma*100)+' %'}$('#f-com small').textContent=plata(com)+' al día';contar(suma);
   $('#base').textContent=ya===12?'Con lo que eligieron para dormir.':ya?`Con ${ya} de 12 noches elegidas, y el resto según la opción de abajo.`:'Todavía no eligen dónde dormir, así que usa la opción de abajo.';
   for(const[c,v]of[['modo',modo()],['comida',comida()]])$$(`[data-c=${c}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   $('#suma').innerHTML=`<b>${ya}</b><span><strong>de 12 noches elegidas.</strong> Toquen una opción y se prende su luz.</span>`;
@@ -139,15 +153,30 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dia-"]
   if(b.dataset.c)poner(b.dataset.c,b.dataset.c.startsWith('dormir-')&&est[b.dataset.c]===b.dataset.v?null:b.dataset.v)});
 document.addEventListener('change',e=>{const c=e.target.dataset.k;if(c)poner(c,e.target.checked||null);if(c?.startsWith('listo-eq-')&&e.target.checked&&!quieto)$('#mochi').animate([{transform:'none'},{transform:'translateY(-8px) rotate(-2deg)'},{transform:'none'}],{duration:320,easing:'ease-out'})});
 addEventListener('hashchange',porHash);addEventListener('popstate',porHash);
-const enl=$$('#nav a'),secs=enl.map(a=>$(a.getAttribute('href')));let cual=-1;
-const mirar=()=>{let j=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)j=i});if(j===cual)return;cual=j;enl.forEach((a,i)=>i===j?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(j>=0){const c=$('#nav .w'),a=enl[j];c.scrollTo({left:a.offsetLeft-c.clientWidth/2+a.offsetWidth/2,behavior:quieto?'auto':'smooth'})}};
+const enl=$$('#nav .enl a'),secs=enl.map(a=>$(a.getAttribute('href')));let cual=-1;
+const mirar=()=>{let j=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)j=i});if(j===cual)return;cual=j;enl.forEach((a,i)=>i===j?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));$('#donde').textContent=j<0?'Menú':enl[j].textContent;$$('#menu a').forEach((a,i)=>a.toggleAttribute('aria-current',i===j))};
 addEventListener('scroll',mirar,{passive:true});
+/* Menú a pantalla completa en el celular */
+const menu=$('#menu');$('#abrir').onclick=()=>menu.showModal();$('#cerrar').onclick=()=>menu.close();menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.close()});
+/* Portada: un recuadro muestra la foto en color. Sigue al cursor o al dedo, y si no, pasea solo */
+const hero=$('#hero'),color=$('#color'),lente=$('#lente');let meta=null,lx=0,ly=0,andando=0;
+function lupa(t){const W=hero.clientWidth,H=hero.clientHeight,w=Math.min(380,W*.46),h=w*.72,q=t/1000;
+  const [mx,my]=meta||[W*(.5+.3*Math.sin(q*.42+2.2)),H*(.56+.13*Math.sin(q*.63))];
+  if(!lx){lx=mx;ly=my}lx+=(mx-lx)*.09;ly+=(my-ly)*.09;const x=Math.min(W-w-14,Math.max(14,lx-w/2)),y=Math.min(H*.8-h,Math.max(14,ly-h/2));
+  color.style.clipPath=`inset(${y}px ${W-x-w}px ${H-y-h}px ${x}px)`;lente.style.cssText=`width:${w}px;height:${h}px;transform:translate(${x}px,${y}px)`;
+  andando=!quieto&&scrollY<H&&!document.hidden?requestAnimationFrame(lupa):0}
+const aLupa=e=>{const b=hero.getBoundingClientRect();meta=[e.clientX-b.left,e.clientY-b.top]};
+hero.addEventListener('pointermove',aLupa);hero.addEventListener('pointerdown',aLupa);hero.addEventListener('pointerleave',()=>meta=null);
+const despierta=()=>{if(!andando)andando=requestAnimationFrame(lupa)};document.addEventListener('visibilitychange',despierta);addEventListener('resize',despierta);despierta();
+/* La hoja tapa la portada, que se va oscureciendo. Arriba, una línea marca cuánto se ha leído */
+const nav0=$('#nav');const avance=()=>{const p=Math.min(1,scrollY/hero.clientHeight);hero.style.setProperty('--p',p);hero.style.visibility=p<1?'':'hidden';$('#nav').classList.toggle('fija',nav0.getBoundingClientRect().top<1);$('#avanza').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;if(p<1)despierta()};
+addEventListener('scroll',avance,{passive:true});
 /* El autito avanza por la pista a medida que se baja */
 const pista=$('#pista'),autito=$('#autito');let turno=0;
 const rodar=()=>{turno=0;const b=pista.getBoundingClientRect();if(b.bottom<-50||b.top>innerHeight+50)return;const p=Math.min(1,Math.max(0,1-b.top/innerHeight));autito.style.transform=`translateX(${p*(b.width-autito.clientWidth)}px)`};
 if(quieto)autito.style.transform='translateX(30vw)';else addEventListener('scroll',()=>{turno=turno||requestAnimationFrame(rodar)},{passive:true});
 $('#cred').innerHTML='Fotos de Wikimedia Commons, achicadas: '+Object.entries(FOTOS).map(([f,x])=>`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]||f.replace(/-\d+$/,'').replace(/-/g,' ')}</a>, ${x[1].replace(/[<>&]/g,'')}, ${x[2]}`).join('; ')+'.';
-verDia(enViaje?-dias:0);pintar();mirar();porHash();
+verDia(enViaje?-dias:0);pintar();mirar();avance();porHash();
 /* Dónde se guarda: en la base si la página corre dentro de Claude, y si no en el aparato */
 (async()=>{const solo='Se guarda solo en este aparato.',t=setTimeout(()=>estado(solo),10000);
   try{db=await window.claude?.use?.('db')||null}catch(e){db=null}
