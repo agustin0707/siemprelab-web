@@ -76,18 +76,18 @@ let tx=0;visor.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive
 /* Estado */
 const MODOS={mezcla:'Mezcla',techo:'Con techo',carpa:'Camping'};
 let est={modo:'carpa','listo-eq-carpa':true},db=null;const pend={},cola={},LLAVE='ruta-austral';
-const modo=()=>est.modo||'mezcla',comida=()=>est.comida||'mitad',hay=id=>est['listo-'+id]===true;
-const reco=n=>n.op.find(o=>o[1]===(modo()==='techo'?'h':modo()==='carpa'?'c':n.mix)),elegida=n=>n.op.find(o=>o[0]===est['dormir-'+n.id]),cama=n=>elegida(n)||reco(n);
+const modo=()=>est.modo||'mezcla',comida=()=>est.comida||'mitad',val=c=>est[c]??FIJO[c],hay=id=>val('listo-'+id)===true;
+const reco=n=>n.op.find(o=>o[1]===(modo()==='techo'?'h':modo()==='carpa'?'c':n.mix)),elegida=n=>n.op.find(o=>o[0]===val('dormir-'+n.id)),cama=n=>elegida(n)||reco(n);
 const IDS=CHECK.flatMap(([,,it,dos])=>it.flatMap(([id])=>dos?[id+'-a',id+'-j']:[id]));
 const VALIDOS=new Set(IDS.map(i=>'listo-eq-'+i).concat(LISTA.map(l=>'listo-'+l[0])));
-const vale=(c,v)=>c.startsWith('dormir-')?!!NS[c.slice(7)]?.op.some(o=>o[0]===v):c==='modo'?Object.hasOwn(MODOS,v):c==='comida'?Object.hasOwn(COSTO.comida,v):VALIDOS.has(c)&&v===true;
+const vale=(c,v)=>c in FIJO&&v===false?true:c.startsWith('dormir-')?!!NS[c.slice(7)]?.op.some(o=>o[0]===v):c==='modo'?Object.hasOwn(MODOS,v):c==='comida'?Object.hasOwn(COSTO.comida,v):VALIDOS.has(c)&&v===true;
 const filtra=g=>Object.fromEntries(Object.entries(g||{}).filter(([c,v])=>vale(c,v)));
 const local=()=>{try{localStorage.setItem(LLAVE,JSON.stringify(est))}catch(e){}},estado=t=>$$('.estado').forEach(e=>e.textContent=t);
 try{const g=JSON.parse(localStorage.getItem(LLAVE));if(g)est=filtra(g)}catch(e){}
 function guardar(c){pend[c]={v:est[c]??null};local();if(!db)return;estado('Guardando…');
   cola[c]=(cola[c]||Promise.resolve()).then(async()=>{if(!(c in pend))return;const x=pend[c];
     try{await db.doc('viaje/'+c).set({v:x.v,at:Date.now()});if(pend[c]===x)delete pend[c];if(!Object.keys(pend).length)estado('Guardado.')}catch(e){estado('No se pudo guardar en línea. Queda en este aparato.')}})}
-const poner=(c,v)=>{if(v==null)delete est[c];else est[c]=v;guardar(c);pintar()};
+const poner=(c,v)=>{if(v!=null)est[c]=v;else if(c in FIJO)est[c]=false;else delete est[c];guardar(c);pintar()};
 /* Dormir */
 const enlaces=(n,o)=>{const e=o[5],a=[],[,m1,d1]=n.ini.split('-'),[,m2,d2]=n.fin.split('-'),mes=m=>m==='01'?'enero':'diciembre',fe=`checkin=${n.ini}&checkout=${n.fin}&group_adults=2&no_rooms=1&selected_currency=CLP`;
   if(e.b)a.push(lnk(`https://www.booking.com/hotel/cl/${e.b}.es.html?${fe}`,'Ver en Booking'));
@@ -127,7 +127,7 @@ const ck=(id,t,c='',x='')=>`<label class="${c}"><input type="checkbox" id="q-${i
 const CI=['carpa','olla','mochila','cerro','botiquin','avion','fecha','auto','carro','carro','auto'],ancho=matchMedia('(min-width:861px)').matches;
 $('#grupos').innerHTML='<p class="fin">No falta nada. Solo queda partir.</p>'+CHECK.map(([t,nota,it,dos],i)=>`<details class="gru ${dos?'du':''}" ${ancho||!i?'open':''}><summary><span class="ci c${i%5}">${ico(CI[i])}</span><h3>${t}</h3><small></small></summary>${nota?`<p class="sub">${nota}</p>`:''}<ul>${it.map(([id,x])=>dos?`<li class="par"><span><span class="tx">${x}</span></span>${ck(id+'-a','Agus','ag',x+', Agus')}${ck(id+'-j','Jo','jo',x+', Jo')}</li>`:`<li>${ck(id,x)}</li>`).join('')}</ul></details>`).join('');
 $('#filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#grupos').dataset.f=b.dataset.f;if(b.dataset.f!=='todo')$$('.gru').forEach(g=>g.open=true);$$('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));pintarListas()};
-function pintarListas(){$$('input[data-k]').forEach(i=>i.checked=est[i.dataset.k]===true);$$('#lista li').forEach((l,j)=>{const id=LISTA[j][0],n=id.startsWith('n-')&&NS[id.slice(2)];l.classList.toggle('ok',hay(id));if(n)l.querySelector('small').textContent=elegida(n)?elegida(n)[0]:`Falta elegir. Recomendada: ${reco(n)[0]}`});
+function pintarListas(){$$('input[data-k]').forEach(i=>i.checked=val(i.dataset.k)===true);$$('#lista li').forEach((l,j)=>{const id=LISTA[j][0],n=id.startsWith('n-')&&NS[id.slice(2)];l.classList.toggle('ok',hay(id));if(n)l.querySelector('small').textContent=elegida(n)?elegida(n)[0]:`Falta elegir. Recomendada: ${reco(n)[0]}`});
   const pr=$$('#lista li'),sig=pr.findIndex(l=>!l.classList.contains('ok'));pr.forEach((l,i)=>l.classList.toggle('sig',i===sig));$('#van').innerHTML=`<b>${pr.filter(l=>l.classList.contains('ok')).length}</b> de ${pr.length} listas`;
   const f=$('#grupos').dataset.f,q=f==='a'?'.ag input':f==='j'?'.jo input':'input';let si=0,todo=0;
   $$('.gru').forEach(g=>{const I=[...g.querySelectorAll(q)],ya=I.filter(i=>i.checked).length;if(!I.length)return;si+=ya;todo+=I.length;g.classList.toggle('ok',ya===I.length);g.querySelector('summary small').textContent=`${ya} de ${I.length}`;g.querySelectorAll('li').forEach(l=>l.classList.toggle('ok',[...l.querySelectorAll(q)].every(i=>i.checked)))});
@@ -164,7 +164,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dia-"]
   if(b.dataset.i)return verDia(+b.dataset.i,!!b.dataset.ir||$('#viaje').getBoundingClientRect().top<0);
   if(b.dataset.n)return irNoche(b.dataset.n);
   if(b.dataset.foto){foto(+b.dataset.foto);return visor.showModal()}
-  if(b.dataset.c){const c=b.dataset.c,cm=c.startsWith('dormir-'),v=cm&&est[c]===b.dataset.v?null:b.dataset.v;poner(c,v);if(cm&&v){const f=NOCHES.filter(n=>!elegida(n));avisar(f.length?`Elegida. ${f.length===1?'Falta 1 lugar':`Faltan ${f.length} lugares`} por elegir.`:'Listo, ya tienen cama para todo el viaje.',f.length?[['Ver el siguiente',()=>irNoche(f[0].id)]]:[],6000)}}});
+  if(b.dataset.c){const c=b.dataset.c,cm=c.startsWith('dormir-'),v=cm&&val(c)===b.dataset.v?null:b.dataset.v;poner(c,v);if(cm&&v){const f=NOCHES.filter(n=>!elegida(n));avisar(f.length?`Elegida. ${f.length===1?'Falta 1 lugar':`Faltan ${f.length} lugares`} por elegir.`:'Listo, ya tienen cama para todo el viaje.',f.length?[['Ver el siguiente',()=>irNoche(f[0].id)]]:[],6000)}}});
 document.addEventListener('change',e=>{const c=e.target.dataset.k;if(c)poner(c,e.target.checked||null);if(c?.startsWith('listo-eq-')&&e.target.checked&&!quieto)$('#mochi').animate([{transform:'none'},{transform:'translateY(-8px) rotate(-2deg)'},{transform:'none'}],{duration:320,easing:'ease-out'})});
 addEventListener('hashchange',porHash);addEventListener('popstate',porHash);
 const enl=$$('#nav .enl a'),secs=enl.map(a=>$(a.getAttribute('href')));let cual=-1;

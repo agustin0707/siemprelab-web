@@ -197,7 +197,7 @@ const NOCHES_A = [
 {id:"chilechico",l:"Chile Chico",f:"3 y 4 ene",n:2,ini:"2027-01-03",fin:"2027-01-05",pt:[-71.722,-46.541],mix:"h",nota:"Hay harto cupo. Se puede dejar para el final.",op:[
 ["Casa Flor Austral","h",40000,"8,7 en Booking. Departamento entero, se cancela gratis",0,{b:"casa-flor-austral"}],
 ["Campamento Ñandú","h",52838,"8,7 en Booking. Hostel con cocina, se cancela gratis",0,{b:"campamento-nandu-hostel"}],
-["Camping El Carro","c",16000,"4,4 en Google. En el pueblo, a dos cuadras del supermercado. Hace unos años cobraba $5.000 por persona",1,{w:"56988260064",m:"Camping El Carro Chile Chico"}],
+["Camping El Carro","c",14000,"4,4 en Google. $7.000 por persona, sin cocina. En el pueblo, a dos cuadras del supermercado",0,{w:"56988260064",m:"Camping El Carro Chile Chico"}],
 ["Kon Aiken","c",14000,"4,4 en Google. Camping con quincho, $7.000 por persona según viajerxs",1,{m:"Kon Aiken Chile Chico"}]]},
 {id:"guadal",l:"Puerto Guadal",f:"5 ene",n:1,ini:"2027-01-05",fin:"2027-01-06",pt:[-72.704,-46.844],mix:"c",nota:"Es el día de margen: mejor algo sin reserva o que se pueda cancelar.",op:[
 ["Alma Verde","c",20000,"4,9 en Google, con 107 opiniones. Camping a 500 metros del pueblo",1,{w:"56977995627"}],
@@ -253,7 +253,7 @@ l:[...dA("mar 29").l.slice(0,2),
 ["16:30","Guanacos desde el auto","Suelen estar en el valle, cerca del camino.",{t:"ver"}],
 {c:[28,"40 min"]},
 ["17:45","Ducha y siesta en Cochrane","",{t:"dormir"}],
-["21:00","Cena de Año Nuevo","Cocinar lo que compraron el 30, o reservar mesa con tiempo.",{t:"comer",q:"qué restaurantes abren esa noche"}]],fotos:["parque-patagonia-5","guanacos-0","bengala-0"]},
+["20:00","Cena de Año Nuevo","Preguntamos por mesa en Explora, en Valle Chacabuco, y en Ñirrantal y Ada's, en el pueblo. Si no resulta, cocinar en la cabaña.",{t:"comer",m:"Restaurante Explora Parque Nacional Patagonia",q:"cuál abre esa noche"}]],fotos:["parque-patagonia-5","guanacos-0","bengala-0"]},
 {...dA("mié 30"),f:"vie 1 ene",noche:"tortelB",d:"Pasarelas con calma, para soltar las piernas.",l:[
 ["11:00","Salir de Cochrane","Es feriado: llevar comida para todo el día y el estanque lleno desde el 30.",{t:"auto"}],
 {c:[73,"1 h 45"]},
@@ -313,7 +313,8 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["Campamento Ñandú","h",62877,"8,7 en Booking, con 87 opiniones. Hostel con cocina, se cancela gratis. Quedaban 2",0,{b:"campamento-nandu-hostel"}],
 ["Dai","h",28000,"El más barato, a 350 metros del centro. Es nuevo en Booking y todavía no tiene opiniones. Se cancela gratis. Quedaba 1",0,{b:"dai"}],
 ...nA("chilechico").op.filter(o=>o[1]==="c")]},
-{...nA("cochrane"),id:"cochraneB",f:"30 y 31 dic",ini:"2026-12-30",fin:"2027-01-01",nota:"Acá pasan el Año Nuevo. Booking mostraba 14 lugares con cupo.",op:[
+{...nA("cochrane"),id:"cochraneB",f:"30 y 31 dic",ini:"2026-12-30",fin:"2027-01-01",nota:"Acá pasan el Año Nuevo. Ya está reservada.",op:[
+["Cabañas Elizabeth","h",65450,"Reservada por teléfono para el 30 y 31. El precio es el que muestra Booking: falta confirmar el que les dieron",1,{b:"cabana-elizabeth-cochrane",m:"Cabaña Elizabeth Cochrane"}],
 ["Departamentos Los Sauces","h",60000,"9,3 en Booking. Nuevo, para ustedes solxs y con cocina para la cena. Se cancela gratis. Quedaba 1",0,{b:"departamentos-los-sauces"}],
 ["Cabaña Alicia","h",68370,"9,4 en Booking. Para ustedes solxs y con cocina. Se cancela gratis",0,{b:"cabana-alicia"}],
 ["Hostal Refugio Gaucho","h",46410,"9,7 en Booking. Desayuno, baño compartido y se cancela gratis. Quedaba 1",0,{b:"habitacion-hostal-refugio-gaucho"}],
@@ -329,7 +330,7 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["Camping Tierra Paraíso","c",20000,"5,0 en Google. $10.000 por persona. Cocina equipada, café y té, ducha caliente todo el día, wifi y enchufes. Sitios bajo un bosque de ñires",0,{w:"56988914994"}],
 ["Camping El Mosco","c",24000,"$12.000 por persona, en el mismo hostal. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
 ["Camping Los Pioneros","c",16000,"Completo para el 2. $8.000 por persona, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/"}]]},
-{...nA("cochrane2"),id:"cochrane2B",f:"3 ene",ini:"2027-01-03",fin:"2027-01-04",nota:"Hay harto cupo: Booking mostraba 24 lugares.",op:[
+{...nA("cochrane2"),id:"cochrane2B",f:"3 ene",ini:"2027-01-03",fin:"2027-01-04",nota:"Podrían preguntar en Cabañas Elizabeth si también tienen el 3.",op:[
 ["Hostal Refugio Gaucho","h",46410,"9,7 en Booking. Desayuno y se cancela gratis. Quedaba 1",0,{b:"habitacion-hostal-refugio-gaucho"}],
 ["Cabaña Elizabeth","h",65450,"9,4 en Booking. Para ustedes solxs, se cancela gratis",0,{b:"cabana-elizabeth-cochrane"}],
 ["SURí refugios Aquasol","h",41650,"8,6 en Booking. Se cancela gratis. Quedaba 1",0,{b:"suri-refugios-aquasol-carretera-austral-cochrane"}],
@@ -357,8 +358,8 @@ const CONSULTAS = {
 "56978973626":["Respondieron el 23: para el 1 prefieren no tomar reservas. Hay que avisarles al llegar",1],
 "56944577259":["El 20 había tiny house para el 27. El 23 les preguntamos si sigue libre y cómo se reserva",1],
 "56988947540":["Respondieron el 20 de diciembre: hay espacio en las tres noches y no hace falta reservar",1],
-"56932207603":["Tienen espacio en el camping para el 4. El 23 les preguntamos cómo se reserva",1],
-"56988260064":["Se llega sin reserva. El 23 les preguntamos el precio y si es el camping",1],
+"56932207603":["Respondieron el 23: se reserva por WhatsApp y el camping no pide abono",1],
+"56988260064":["Respondieron el 23: $7.000 por persona, sin cocina, y se llega sin reserva",1],
 "56923864392":["El 23 les preguntamos si queda espacio el 26, 5 y 6, y qué pasa con el abono si anulan",0]};
 /* Checklist. [título, nota, ítems [id, texto], 1 si cada unx lleva lo suyo] */
 const CHECK = [
@@ -373,6 +374,8 @@ const CHECK = [
 ["Comprar en Coyhaique","Sábado 26, antes de seguir al sur.",[["gas","3 cartuchos de gas medianos. No se pueden llevar en el avión"],["fosforos","Fósforos o encendedor"],["comida","Comida para 4 días, hasta Cochrane"],["agua","Bidón de agua"],["bencina","Estanque lleno"]]],
 ["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]],
 ["Durante el viaje","",[["checkvuelta","Check-in del vuelo de vuelta, lxs dos. Abre el martes 5 a las 13:58. Hacerlo donde haya señal"],["estanque","Devolver el auto con el estanque lleno. Salfa cobra $3.500 más IVA por litro"]]]];
+/* Lo que ya reservaron: queda marcado para lxs dos */
+const FIJO={'dormir-cochraneB':'Cabañas Elizabeth','listo-n-cochraneB':true};
 /* Estado del viaje. [clave que se marca, fecha, qué, detalle, link, botón]. Lo marcado pasa solo a "Listo". Actualizado el ESTADO_AL */
 const ESTADO_AL='miércoles 23 de diciembre';
 const ESTADO=[
@@ -381,6 +384,8 @@ const ESTADO=[
 ['eq-checkin','Jue 24','Check-in del vuelo de ida','Se abre a las 13:57','https://www.latamairlines.com/cl/es/check-in','Hacer check-in'],
 ['salfa','Jue 24','Check-in del auto','Con el número de reserva y el código del correo de Salfa','https://checkin.salfa.cl/digital','Hacer check-in'],
 ['n-tortelB','Cuanto antes','Decidir dónde dormir en Tortel','El camping no reserva para el 1: se llega y se avisa. Para asegurar cama, Costanera tenía cupo el 20','https://wa.me/56997790187','Escribir a Costanera'],
+['raftingB','Cuanto antes','Rafting en el Baker, martes 5','Hay cupo. Turnos a las 10:00, 13:00 y 16:00. Se reserva con el 20%, $16.000 por lxs dos','https://wa.me/56932207603','Reservar'],
+['n-bertrandB','Cuanto antes','Camping Las Lengas, lunes 4','Se avisa por WhatsApp, sin abono. $25.000 el sitio','https://wa.me/56932207603','Reservar'],
 ['jeiniB','Antes del 29','Entradas a Jeinimeni','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
 ['muertosB','Antes del 30','Bote a la Isla de los Muertos','Para el sábado 2, $36.000 por persona','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
 ['lagunasB','Antes del 31','Entradas a Lagunas Altas','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
@@ -389,12 +394,11 @@ const ESTADO=[
 ['n-castillo','26 dic','Nordic Patagonia, Cerro Castillo','Si queda espacio y qué pasa con el abono','https://wa.me/56923864392','WhatsApp'],
 ['n-tranquilo','27 dic','Río Chirifo, Río Tranquilo','Si sigue libre la tiny house y cómo se reserva','https://wa.me/56944577259','WhatsApp'],
 ['kayak','28 dic','Kayak a las Capillas, 7:00','Si queda cupo y si devuelven la plata por mal clima','https://wa.me/56951893146','WhatsApp'],
-['n-bertrandB','4 ene','Las Lengas, Puerto Bertrand','Hay espacio. Falta saber cómo se reserva','https://wa.me/56932207603','WhatsApp'],
-['raftingB','5 ene','Rafting en el Baker, 10:00','Si hay cupo a esa hora','https://wa.me/56932207603','WhatsApp'],
+['cena31','31 dic','Cena de Año Nuevo','Si abren esa noche, menú y precio. Preguntamos en Explora, Ñirrantal y Ada\'s','https://www.explora.com/servicio-de-restaurant-parque-nacional-patagonia-eng','Ver Explora'],
 ['n-castilloB2','5 y 6 ene','Nordic Patagonia, Cerro Castillo','Si queda espacio las dos noches','https://wa.me/56923864392','WhatsApp']]],
 ['Se llega sin reservar','libre',[
-['n-chilechicoB','28 y 29 dic','Camping El Carro, Chile Chico','Falta confirmar el precio'],
-['n-cochraneB','30 y 31 dic','Camping Aquasol, Cochrane','$8.000 por persona'],
+['n-chilechicoB','28 y 29 dic','Camping El Carro, Chile Chico','$7.000 por persona, sin cocina'],
+['n-cochraneB','30 y 31 dic','Cabañas Elizabeth, Cochrane','Reservada por teléfono'],
 ['n-ohigginsB','2 ene','Tierra Paraíso, Villa O\'Higgins','$10.000 por persona'],
 ['n-cochrane2B','3 ene','Camping Aquasol, Cochrane','$8.000 por persona']]]];
 const HECHO=['Auto reservado con Salfa','Carpa encontrada, armada y limpia'];
@@ -406,9 +410,10 @@ const LISTA = [
 ['salfa','Check-in del auto, jueves 24','Se hace 48 horas antes, con el número de reserva y el código del correo de Salfa. Dudas: 600 360 3200','https://checkin.salfa.cl/digital','Hacer check-in'],
 ['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona. Si el clima no deja salir, reprograman. El 23 les preguntamos por el cupo y si devuelven la plata','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
 ['muertosB','Bote a la Isla de los Muertos, sábado 2, 9:00','$36.000 por persona. Sale con 5 personas, y se anula gratis hasta 3 días antes','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
-['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Falta que confirmen el cupo de las 10:00','https://raftingriobaker.cl','Reservar'],
+['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Hay cupo, y se reserva con el 20%','https://raftingriobaker.cl','Reservar'],
 ['n-bertrandB'],
 ['n-castilloB2'],
+['cena31','Cena de Año Nuevo, jueves 31','Explora sirve parrilla de 19:00 a 21:00 en Valle Chacabuco, y pide reservar 24 horas antes. Falta que confirmen el 31','https://www.explora.com/servicio-de-restaurant-parque-nacional-patagonia-eng','Ver Explora'],
 ['jeiniB','Entradas Jeinimeni, martes 29','$5.200 por persona, sin devolución. Confirmar el horario de diciembre','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
 ['lagunasB','Entradas Lagunas Altas, jueves 31','$5.200 por persona, sin devolución. Preguntar si el 31 cierran antes','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
 ['tamangoB','Entradas Tamango, lunes 4','$5.500 por persona, sin devolución. Mejor cuando ya estén de vuelta en Cochrane','https://www.pasesparques.cl/es/cochrane-295/parque-nacional-patagonia-sector-tamango-3429','Comprar'],

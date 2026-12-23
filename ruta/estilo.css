@@ -166,3 +166,4 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
 @media print{#nav,#barra,#mandar,.pasos,#hero .btn{display:none}}
 
 @media(max-width:860px){#estado{display:flex;flex-direction:column}#estado>div{display:contents}#estado .es-listo{order:1}#estado article{padding:18px 16px 6px}}
+#estado .es-listo input:after{border-color:#0f3a47}
