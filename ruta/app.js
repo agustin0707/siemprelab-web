@@ -135,6 +135,10 @@ function pintarListas(){$$('input[data-k]').forEach(i=>i.checked=est[i.dataset.k
 function pintarVa(ya){const R=LISTA.filter(l=>hay(l[0])).length,C=IDS.filter(i=>hay('eq-'+i)).length;
   const f=[['dormir','Noches con cama',ya,12],['reservar','Reservas listas',R,LISTA.length],['checklist','Cosas de la checklist',C,IDS.length]];if(!$('#va').children.length)$('#va').innerHTML=f.map(([h,t],i)=>`<a href="#${h}" class="m${i}"><b></b><span>${t}</span><i><u></u></i></a>`).join('');
   f.forEach(([,,a,b],i)=>{const e=$('#va').children[i];e.querySelector('b').innerHTML=`${a}<small>de ${b}</small>`;e.querySelector('u').style.transform=`scaleX(${a/b})`})}
+/* Estado del viaje: tres listas, y lo marcado pasa a Listo */
+$('#al').textContent=`Actualizado el ${ESTADO_AL}. Al marcar algo, pasa a la lista de lo que ya está.`;
+function pintarEstado(){const fila=([k,f,t,s,u,b])=>`<li><label><input type="checkbox" id="e-${k}" data-k="listo-${k}" ${hay(k)?'checked':''}><span><small>${f}</small><strong>${t}</strong><span class="sub">${s}</span></span></label>${u&&!hay(k)?`<a href="${u}" target="_blank" rel="noopener">${b}</a>`:''}</li>`,ya=ESTADO.flatMap(g=>g[2]).filter(x=>hay(x[0]));
+  const G=ESTADO.map(([t,c,I])=>{const q=I.filter(x=>!hay(x[0]));return`<article class="es-${c}"><h3>${t}<b>${q.length}</b></h3>${q.length?`<ul>${q.map(fila).join('')}</ul>`:'<p class="sub">No queda nada aquí.</p>'}</article>`});$('#estado').innerHTML=`<div>${G[0]}<article class="es-listo"><h3>Listo<b>${ya.length+HECHO.length}</b></h3><ul>${HECHO.map(t=>`<li><strong>${t}</strong></li>`).join('')}${ya.map(fila).join('')}</ul></article></div><div>${G[1]}${G[2]}</div>`}
 /* Reservas: se ven seis desde la que sigue, y el resto con un botón */
 let todas=false;function cortar(){const L=$$('#lista li'),p=Math.max(0,L.findIndex(l=>!l.classList.contains('ok'))),d=Math.min(p,L.length-6);L.forEach((l,i)=>l.hidden=!todas&&(i<d||i>=d+6));$('#mas17').textContent=todas?'Ver solo las que siguen':`Ver las ${L.length}`}
 $('#mas17').onclick=()=>{todas=!todas;cortar();if(!todas)$('#reservar').scrollIntoView()};
@@ -144,7 +148,7 @@ function pintar(){const foco=document.activeElement?.id;pintarNoches();
   $('#base').textContent=ya===12?'Con lo que eligieron para dormir.':ya?`Con ${ya} de 12 noches elegidas, y el resto según la opción de abajo.`:'Todavía no eligen dónde dormir, así que usa la opción de abajo.';
   for(const[c,v]of[['modo',modo()],['comida',comida()]])$$(`[data-c=${c}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   $('#suma').innerHTML=`<b>${ya}</b><span><strong>de 12 noches elegidas.</strong> Toquen una opción y se prende su luz.</span>`;
-  costoDia();pintarListas();pintarVa(ya);if(foco&&document.activeElement?.id!==foco)document.getElementById(foco)?.focus({preventScroll:true})}
+  costoDia();pintarEstado();pintarListas();pintarVa(ya);if(foco&&document.activeElement?.id!==foco)document.getElementById(foco)?.focus({preventScroll:true})}
 /* Avisos y versión compartida. El link lleva todo después del #, no pasa por ningún servidor */
 let reloj;const avisar=(t,B=[],ms=4000)=>{const a=$('#aviso');a.textContent=t;B.forEach(([x,f])=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{a.classList.remove('si');f()};a.append(b)});a.classList.add('si');clearTimeout(reloj);if(ms)reloj=setTimeout(()=>a.classList.remove('si'),ms)};
 const codigo=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(est)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

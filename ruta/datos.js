@@ -319,7 +319,7 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["Hostal Refugio Gaucho","h",46410,"9,7 en Booking. Desayuno, baño compartido y se cancela gratis. Quedaba 1",0,{b:"habitacion-hostal-refugio-gaucho"}],
 ["SURí refugios Aquasol","h",41650,"8,6 en Booking. Se cancela gratis. Quedaban 5",0,{b:"suri-refugios-aquasol-carretera-austral-cochrane"}],
 ...nA("cochrane").op.filter(o=>o[1]==="c")]},
-{...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Camping Tortel tiene espacio, solo con reserva. Costanera tenía cupo el 20, pero ya no se anula gratis."},
+{...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Camping Tortel no reserva para el 1: se llega y se avisa. Costanera tenía cupo el 20, pero ya no se anula gratis."},
 {...nA("ohiggins"),id:"ohigginsB",f:"2 ene",n:1,ini:"2027-01-02",fin:"2027-01-03",nota:"Tierra Paraíso y El Mosco tienen espacio. En Tierra Paraíso no hace falta reservar. Los Pioneros está completo.",op:[
 ["El Mosco, baño compartido","h",60000,"4,8 en Google, con 304 opiniones. Dos camas y desayuno. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
 ["El Mosco, baño privado","h",75000,"Cama matrimonial y desayuno. Con una cama más sale $80.000. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
@@ -354,11 +354,12 @@ const CONSULTAS = {
 "56966321984":["Respondieron el 20 de diciembre. Se reserva con el 50%, y lo devuelven si anulan más de 48 horas antes",1],
 "56988914994":["Respondieron el 20 de diciembre: tienen espacio para el 2 y no hace falta reservar",1],
 "56997790187":["Respondieron el 20 de diciembre que tenían cupo. Se paga el 100% por adelantado, y el plazo para anular gratis ya pasó",1],
-"56978973626":["Respondieron el 20 de diciembre: tienen espacio, pero solo con reserva. Falta saber cómo se reserva",1],
-"56944577259":["Respondieron el 20 de diciembre: hay tiny house para el 27. No dijeron cómo se reserva",1],
+"56978973626":["Respondieron el 23: para el 1 prefieren no tomar reservas. Hay que avisarles al llegar",1],
+"56944577259":["El 20 había tiny house para el 27. El 23 les preguntamos si sigue libre y cómo se reserva",1],
 "56988947540":["Respondieron el 20 de diciembre: hay espacio en las tres noches y no hace falta reservar",1],
-"56932207603":["Respondieron el 20 de diciembre: tienen espacio en el camping para el 4",1],
-"56988260064":["Respondieron el 20 de diciembre: se llega sin reserva. No dijeron el precio",1]};
+"56932207603":["Tienen espacio en el camping para el 4. El 23 les preguntamos cómo se reserva",1],
+"56988260064":["Se llega sin reserva. El 23 les preguntamos el precio y si es el camping",1],
+"56923864392":["El 23 les preguntamos si queda espacio el 26, 5 y 6, y qué pasa con el abono si anulan",0]};
 /* Checklist. [título, nota, ítems [id, texto], 1 si cada unx lleva lo suyo] */
 const CHECK = [
 ["Carpa y dormir","",[["carpa","Carpa"],["estacas","Estacas y vientos, guardados con la carpa"],["sacos","2 sacos para bajo 0 °C"],["colchonetas","2 colchonetas o aislantes"],["frontales","2 linternas frontales con pilas"],["cuerda","Cuerda y pinzas para secar ropa"]]],
@@ -372,13 +373,38 @@ const CHECK = [
 ["Comprar en Coyhaique","Sábado 26, antes de seguir al sur.",[["gas","3 cartuchos de gas medianos. No se pueden llevar en el avión"],["fosforos","Fósforos o encendedor"],["comida","Comida para 4 días, hasta Cochrane"],["agua","Bidón de agua"],["bencina","Estanque lleno"]]],
 ["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]],
 ["Durante el viaje","",[["checkvuelta","Check-in del vuelo de vuelta, lxs dos. Abre el martes 5 a las 13:58. Hacerlo donde haya señal"],["estanque","Devolver el auto con el estanque lleno. Salfa cobra $3.500 más IVA por litro"]]]];
+/* Estado del viaje. [clave que se marca, fecha, qué, detalle, link, botón]. Lo marcado pasa solo a "Listo". Actualizado el ESTADO_AL */
+const ESTADO_AL='miércoles 23 de diciembre';
+const ESTADO=[
+['Les toca a ustedes','toca',[
+['eq-datosvuelo','Mié 23','Revisar la reserva en LATAM','Que estén los dos vuelos, las maletas, y los datos y carnets de lxs dos','https://www.latamairlines.com/cl/es/mis-viajes','Abrir LATAM'],
+['eq-checkin','Jue 24','Check-in del vuelo de ida','Se abre a las 13:57','https://www.latamairlines.com/cl/es/check-in','Hacer check-in'],
+['salfa','Jue 24','Check-in del auto','Con el número de reserva y el código del correo de Salfa','https://checkin.salfa.cl/digital','Hacer check-in'],
+['n-tortelB','Cuanto antes','Decidir dónde dormir en Tortel','El camping no reserva para el 1: se llega y se avisa. Para asegurar cama, Costanera tenía cupo el 20','https://wa.me/56997790187','Escribir a Costanera'],
+['jeiniB','Antes del 29','Entradas a Jeinimeni','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
+['muertosB','Antes del 30','Bote a la Isla de los Muertos','Para el sábado 2, $36.000 por persona','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
+['lagunasB','Antes del 31','Entradas a Lagunas Altas','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
+['eq-checkvuelta','Mar 5','Check-in del vuelo de vuelta','Se abre a las 13:58. Hacerlo donde haya señal','https://www.latamairlines.com/cl/es/check-in','Hacer check-in']]],
+['Esperando respuesta','espera',[
+['n-castillo','26 dic','Nordic Patagonia, Cerro Castillo','Si queda espacio y qué pasa con el abono','https://wa.me/56923864392','WhatsApp'],
+['n-tranquilo','27 dic','Río Chirifo, Río Tranquilo','Si sigue libre la tiny house y cómo se reserva','https://wa.me/56944577259','WhatsApp'],
+['kayak','28 dic','Kayak a las Capillas, 7:00','Si queda cupo y si devuelven la plata por mal clima','https://wa.me/56951893146','WhatsApp'],
+['n-bertrandB','4 ene','Las Lengas, Puerto Bertrand','Hay espacio. Falta saber cómo se reserva','https://wa.me/56932207603','WhatsApp'],
+['raftingB','5 ene','Rafting en el Baker, 10:00','Si hay cupo a esa hora','https://wa.me/56932207603','WhatsApp'],
+['n-castilloB2','5 y 6 ene','Nordic Patagonia, Cerro Castillo','Si queda espacio las dos noches','https://wa.me/56923864392','WhatsApp']]],
+['Se llega sin reservar','libre',[
+['n-chilechicoB','28 y 29 dic','Camping El Carro, Chile Chico','Falta confirmar el precio'],
+['n-cochraneB','30 y 31 dic','Camping Aquasol, Cochrane','$8.000 por persona'],
+['n-ohigginsB','2 ene','Tierra Paraíso, Villa O\'Higgins','$10.000 por persona'],
+['n-cochrane2B','3 ene','Camping Aquasol, Cochrane','$8.000 por persona']]]];
+const HECHO=['Auto reservado con Salfa','Carpa encontrada, armada y limpia'];
 /* Por reservar, en orden. Las que parten con n- salen de NOCHES_B. [id, qué, detalle, link, botón] */
 const LISTA = [
 ['n-castillo'],
 ['n-tranquilo'],
 ['n-tortelB'],
 ['salfa','Check-in del auto, jueves 24','Se hace 48 horas antes, con el número de reserva y el código del correo de Salfa. Dudas: 600 360 3200','https://checkin.salfa.cl/digital','Hacer check-in'],
-['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
+['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona. Si el clima no deja salir, reprograman. El 23 les preguntamos por el cupo y si devuelven la plata','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
 ['muertosB','Bote a la Isla de los Muertos, sábado 2, 9:00','$36.000 por persona. Sale con 5 personas, y se anula gratis hasta 3 días antes','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
 ['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Falta que confirmen el cupo de las 10:00','https://raftingriobaker.cl','Reservar'],
 ['n-bertrandB'],
@@ -391,4 +417,4 @@ const LISTA = [
 ['n-cochraneB'],
 ['n-chilechicoB'],
 ['n-cochrane2B']];
-const URGE=`<strong class="urg">Lo que sí necesita reserva:</strong> Villa Cerro Castillo, Río Tranquilo, Tortel y Puerto Bertrand. En Chile Chico, Cochrane y O'Higgins, los campings reciben sin reservar.`;
+const URGE=`<strong class="urg">Lo que sí necesita reserva:</strong> Villa Cerro Castillo, Río Tranquilo y Puerto Bertrand. En Tortel, el camping no toma reservas para el 1, así que hay que decidir si asegurar una cama. En Chile Chico, Cochrane y O'Higgins, los campings reciben sin reservar.`;
