@@ -319,16 +319,16 @@ const NOCHES_B = [nA("castillo"),nA("tranquilo"),
 ["Hostal Refugio Gaucho","h",46410,"9,7 en Booking. Desayuno, baño compartido y se cancela gratis. Quedaba 1",0,{b:"habitacion-hostal-refugio-gaucho"}],
 ["SURí refugios Aquasol","h",41650,"8,6 en Booking. Se cancela gratis. Quedaban 5",0,{b:"suri-refugios-aquasol-carretera-austral-cochrane"}],
 ...nA("cochrane").op.filter(o=>o[1]==="c")]},
-{...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Costanera tiene cupo. Hasta el martes 22 se anula gratis."},
-{...nA("ohiggins"),id:"ohigginsB",f:"2 ene",n:1,ini:"2027-01-02",fin:"2027-01-03",nota:"El Mosco y Tierra Paraíso tienen espacio. En el camping no hace falta reservar.",op:[
-["Refugio Los Pioneros","h",33000,"5,0 en Google. Refugio para dos, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/",m:"Albergue y Camping Los Pioneros Villa O'Higgins"}],
-["Departamento Los Leones 2","h",82305,"9,7 en Booking, impuestos incluidos. Entero, con cocina",0,{b:"los-leones-apartment-2-in-villa-o-higgins"}],
+{...nA("tortel"),id:"tortelB",f:"1 ene",ini:"2027-01-01",fin:"2027-01-02",nota:"Camping Tortel tiene espacio, solo con reserva. Costanera tenía cupo el 20, pero ya no se anula gratis."},
+{...nA("ohiggins"),id:"ohigginsB",f:"2 ene",n:1,ini:"2027-01-02",fin:"2027-01-03",nota:"Tierra Paraíso y El Mosco tienen espacio. En Tierra Paraíso no hace falta reservar. Los Pioneros está completo.",op:[
 ["El Mosco, baño compartido","h",60000,"4,8 en Google, con 304 opiniones. Dos camas y desayuno. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
 ["El Mosco, baño privado","h",75000,"Cama matrimonial y desayuno. Con una cama más sale $80.000. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
+["Departamento Los Leones 2","h",82305,"9,7 en Booking, impuestos incluidos. Entero, con cocina",0,{b:"los-leones-apartment-2-in-villa-o-higgins"}],
 ["Posada Paso Mayer","h",60000,"4,8 en Google. Tiene restaurante",1,{w:"56966174586"}],
+["Refugio Los Pioneros","h",33000,"Completo para el 2. Refugio para dos, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/",m:"Albergue y Camping Los Pioneros Villa O'Higgins"}],
 ["Camping Tierra Paraíso","c",20000,"5,0 en Google. $10.000 por persona. Cocina equipada, café y té, ducha caliente todo el día, wifi y enchufes. Sitios bajo un bosque de ñires",0,{w:"56988914994"}],
-["Camping Los Pioneros","c",16000,"5,0 en Google. $8.000 por persona, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/"}],
-["Camping El Mosco","c",24000,"$12.000 por persona, en el mismo hostal. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}]]},
+["Camping El Mosco","c",24000,"$12.000 por persona, en el mismo hostal. Tienen cupo",0,{w:"56966321984",m:"El Mosco Villa O'Higgins"}],
+["Camping Los Pioneros","c",16000,"Completo para el 2. $8.000 por persona, publicado para 2026. Cocina, ducha caliente y wifi",0,{w:"56942617410",u:"https://carretera-austral.cl/producto/camping-en-villa-ohiggins/"}]]},
 {...nA("cochrane2"),id:"cochrane2B",f:"3 ene",ini:"2027-01-03",fin:"2027-01-04",nota:"Hay harto cupo: Booking mostraba 24 lugares.",op:[
 ["Hostal Refugio Gaucho","h",46410,"9,7 en Booking. Desayuno y se cancela gratis. Quedaba 1",0,{b:"habitacion-hostal-refugio-gaucho"}],
 ["Cabaña Elizabeth","h",65450,"9,4 en Booking. Para ustedes solxs, se cancela gratis",0,{b:"cabana-elizabeth-cochrane"}],
@@ -350,15 +350,15 @@ const RUTA = {ida:["Aeropuerto Balmaceda","Coyhaique","Villa Cerro Castillo","Pu
 
 /* Consultas por WhatsApp. número: [estado, 1 si ya respondieron con datos]. Solo se preguntó, no se reservó nada. */
 const CONSULTAS = {
-"56942617410":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
+"56942617410":["Respondieron el 20 de diciembre: están completos para el 2",1],
 "56966321984":["Respondieron el 20 de diciembre. Se reserva con el 50%, y lo devuelven si anulan más de 48 horas antes",1],
 "56988914994":["Respondieron el 20 de diciembre: tienen espacio para el 2 y no hace falta reservar",1],
-"56997790187":["Respondieron el 20 de diciembre. Se paga el 100% por adelantado, y se anula gratis hasta 10 días antes",1],
-"56978973626":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
+"56997790187":["Respondieron el 20 de diciembre que tenían cupo. Se paga el 100% por adelantado, y el plazo para anular gratis ya pasó",1],
+"56978973626":["Respondieron el 20 de diciembre: tienen espacio, pero solo con reserva. Falta saber cómo se reserva",1],
 "56944577259":["Respondieron el 20 de diciembre: hay tiny house para el 27. No dijeron cómo se reserva",1],
-"56988947540":["Les preguntamos el 20 de diciembre. Falta que respondan",0],
+"56988947540":["Respondieron el 20 de diciembre: hay espacio en las tres noches y no hace falta reservar",1],
 "56932207603":["Respondieron el 20 de diciembre: tienen espacio en el camping para el 4",1],
-"56988260064":["Les preguntamos el 20 de diciembre. Falta que respondan y que confirmen que es el número del camping",0]};
+"56988260064":["Respondieron el 20 de diciembre: se llega sin reserva. No dijeron el precio",1]};
 /* Checklist. [título, nota, ítems [id, texto], 1 si cada unx lleva lo suyo] */
 const CHECK = [
 ["Carpa y dormir","",[["carpa","Carpa"],["estacas","Estacas y vientos, guardados con la carpa"],["sacos","2 sacos para bajo 0 °C"],["colchonetas","2 colchonetas o aislantes"],["frontales","2 linternas frontales con pilas"],["cuerda","Cuerda y pinzas para secar ropa"]]],
@@ -366,28 +366,29 @@ const CHECK = [
 ["Mochila de cada unx","La grande va a bodega, hasta 23 kg.",[["mochila","Mochila grande con cubremochila"],["impermeable","Chaqueta y pantalón impermeable"],["polar","Polar y chaqueta de pluma"],["primera","2 primeras capas"],["pantalon","Pantalón de trekking"],["zapatos","Zapatos de trekking ya usados"],["calcetines","4 pares de calcetines de lana"],["gorro","Gorro, guantes y cuello"],["pijama","Ropa seca solo para dormir"],["bano","Traje de baño y toalla de secado rápido"],["sandalias","Sandalias para la ducha y el camping"]],1],
 ["Trekkings, kayak y rafting","",[["chica","Mochila chica para el día"],["botellas","Botellas para 2 litros de agua"],["jockey","Jockey y lentes de sol"],["bastones","Bastones, si usan. Van en bodega"],["seca","Bolsa seca para el celular"]],1],
 ["Botiquín y aseo","",[["botiquin","Remedios, parches y venda"],["ampollas","Parches para ampollas"],["bloqueador","Bloqueador y bálsamo de labios"],["repelente","Repelente, en enero hay tábanos"],["aseo","Cepillo, jabón y desodorante"],["papel","Papel higiénico y alcohol gel"]]],
-["A mano en el avión","La tarifa Basic deja subir un bolso chico cada unx: 45 x 35 x 20 cm y hasta 10 kg, bajo el asiento.",[["carnets","Carnet de lxs dos. También lo piden en la barcaza"],["licencia","Licencia de conducir vigente"],["tarjeta","Tarjeta de crédito con cupo para la garantía del auto"],["efectivo","Efectivo en billetes chicos"],["bateria","Batería externa. No puede ir en bodega"],["cables","Cables y cargador para el auto"],["libreta","Libreta, lápiz y un juego de cartas"]]],
-["Antes del sábado 26","",[["latam","Ver que la compra de LATAM esté confirmada, con las maletas"],["checkin","Check-in de los dos vuelos"],["rosca","Ver qué tipo de cartucho de gas usa la cocinilla"],["mapas","Bajar el mapa de Aysén en Google Maps"],["comprobantes","Guardar los comprobantes en el teléfono"],["musica","Bajar música y podcasts"],["clima","Mirar el clima, el miércoles 23"],["ruta7","Mirar cortes y obras de la Ruta 7"],["familia","Mandar el itinerario a las familias"],["pesar","Pesar las mochilas"]]],
-["Al recibir el auto","Sábado 26, 16:45, en el aeropuerto.",[["fotosauto","Fotos y video por todos lados"],["rueda","Rueda de repuesto, gata y llave de ruedas"],["papeles","Papeles del auto y teléfono de asistencia"],["cobertura","Preguntar qué cubre en ripio, parabrisas y barcaza"]]],
+["A mano en el avión","La tarifa Basic deja subir un bolso chico cada unx: 45 x 35 x 20 cm y hasta 10 kg, bajo el asiento.",[["carnets","Carnet de lxs dos. También lo piden en la barcaza"],["licencia","Licencia de conducir. Salfa pide que ella y el carnet venzan después del 6 de febrero"],["tarjeta","Tarjeta de crédito de quien arrienda, con $700.000 de cupo o más para la garantía. No sirve débito ni prepago"],["efectivo","Efectivo en billetes chicos"],["bateria","Batería externa. No puede ir en bodega"],["cables","Cables y cargador para el auto"],["libreta","Libreta, lápiz y un juego de cartas"]]],
+["Antes del sábado 26","",[["latam","Ver que la compra de LATAM esté confirmada, con las maletas"],["datosvuelo","Revisar en LATAM que los datos y el carnet de lxs dos estén al día"],["checkin","Check-in del vuelo de ida, lxs dos. Abre el jueves 24 a las 13:57"],["checkauto","Check-in del auto en checkin.salfa.cl/digital, el jueves 24"],["rosca","Ver qué tipo de cartucho de gas usa la cocinilla"],["mapas","Bajar el mapa de Aysén en Google Maps"],["comprobantes","Guardar los comprobantes en el teléfono"],["musica","Bajar música y podcasts"],["clima","Mirar el clima, el miércoles 23"],["ruta7","Mirar cortes y obras de la Ruta 7"],["familia","Mandar el itinerario a las familias"],["pesar","Pesar las mochilas"]]],
+["Al recibir el auto","Sábado 26, 16:45, en el aeropuerto.",[["fotosauto","Fotos y video por todos lados"],["rueda","Rueda de repuesto, gata y llave de ruedas"],["papeles","Papeles del auto y teléfono de asistencia"],["cobertura","Preguntar qué cubre en ripio, parabrisas, neumáticos y barcaza"],["conductor","Anotar en el contrato a lxs dos, si van a manejar lxs dos"]]],
 ["Comprar en Coyhaique","Sábado 26, antes de seguir al sur.",[["gas","3 cartuchos de gas medianos. No se pueden llevar en el avión"],["fosforos","Fósforos o encendedor"],["comida","Comida para 4 días, hasta Cochrane"],["agua","Bidón de agua"],["bencina","Estanque lleno"]]],
-["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]]];
+["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]],
+["Durante el viaje","",[["checkvuelta","Check-in del vuelo de vuelta, lxs dos. Abre el martes 5 a las 13:58. Hacerlo donde haya señal"],["estanque","Devolver el auto con el estanque lleno. Salfa cobra $3.500 más IVA por litro"]]]];
 /* Por reservar, en orden. Las que parten con n- salen de NOCHES_B. [id, qué, detalle, link, botón] */
 const LISTA = [
-['n-tortelB'],
-['n-tranquilo'],
-['n-ohigginsB'],
-['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
 ['n-castillo'],
-['n-cochraneB'],
-['salfa','Salfa: confirmar pago, garantía y barcazas','600 360 3200. Preguntar también por ripio, parabrisas y con cuánta bencina se devuelve','tel:6003603200','Llamar'],
-['lagunasB','Entradas Lagunas Altas, jueves 31','$5.200 por persona, sin devolución. Preguntar si el 31 cierran antes','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
+['n-tranquilo'],
+['n-tortelB'],
+['salfa','Check-in del auto, jueves 24','Se hace 48 horas antes, con el número de reserva y el código del correo de Salfa. Dudas: 600 360 3200','https://checkin.salfa.cl/digital','Hacer check-in'],
+['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
 ['muertosB','Bote a la Isla de los Muertos, sábado 2, 9:00','$36.000 por persona. Sale con 5 personas, y se anula gratis hasta 3 días antes','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
 ['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Falta que confirmen el cupo de las 10:00','https://raftingriobaker.cl','Reservar'],
-['n-castilloB2'],
-['n-chilechicoB'],
-['jeiniB','Entradas Jeinimeni, martes 29','$5.200 por persona, sin devolución. Confirmar el horario de diciembre','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
-['n-cochrane2B'],
 ['n-bertrandB'],
+['n-castilloB2'],
+['jeiniB','Entradas Jeinimeni, martes 29','$5.200 por persona, sin devolución. Confirmar el horario de diciembre','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
+['lagunasB','Entradas Lagunas Altas, jueves 31','$5.200 por persona, sin devolución. Preguntar si el 31 cierran antes','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
 ['tamangoB','Entradas Tamango, lunes 4','$5.500 por persona, sin devolución. Mejor cuando ya estén de vuelta en Cochrane','https://www.pasesparques.cl/es/cochrane-295/parque-nacional-patagonia-sector-tamango-3429','Comprar'],
-['duffB','Pase Parque Cerro Castillo, miércoles 6','$17.750 por persona. Mejor cuando sepan cómo viene el clima','https://www.senderospncc.cl/products/entrada-1-dia','Comprar']];
-const URGE=`<strong class="urg">Lo más urgente es Tortel.</strong> Costanera tiene cupo para el 1, y si reservan a más tardar el martes 22, todavía alcanzan a anular gratis. También hay espacio en Río Tranquilo, en O'Higgins y en Puerto Bertrand. Faltan cuatro respuestas.`;
+['duffB','Pase Parque Cerro Castillo, miércoles 6','$17.750 por persona. Mejor cuando sepan cómo viene el clima','https://www.senderospncc.cl/products/entrada-1-dia','Comprar'],
+['n-ohigginsB'],
+['n-cochraneB'],
+['n-chilechicoB'],
+['n-cochrane2B']];
+const URGE=`<strong class="urg">Lo que sí necesita reserva:</strong> Villa Cerro Castillo, Río Tranquilo, Tortel y Puerto Bertrand. En Chile Chico, Cochrane y O'Higgins, los campings reciben sin reservar.`;
