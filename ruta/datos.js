@@ -356,11 +356,11 @@ const CONSULTAS = {
 "56988914994":["Respondieron el 20 de diciembre: tienen espacio para el 2 y no hace falta reservar",1],
 "56997790187":["Respondieron el 23: queda cupo en pieza compartida y privada. Se paga el 100% por adelantado, y el plazo para anular gratis ya pasó",1],
 "56978973626":["Respondieron el 23: para el 1 prefieren no tomar reservas. Hay que avisarles al llegar",1],
-"56944577259":["El 20 había tiny house para el 27. El 23 les preguntamos si sigue libre y cómo se reserva",1],
+"56944577259":["Respondieron el 23: la tiny house del 27 sigue libre. Falta que digan cómo se reserva",1],
 "56988947540":["Respondieron el 20 de diciembre: hay espacio en las tres noches y no hace falta reservar",1],
 "56932207603":["Respondieron el 23: se reserva por WhatsApp y el camping no pide abono",1],
 "56988260064":["Respondieron el 23: $7.000 por persona, sin cocina, y se llega sin reserva",1],
-"56923864392":["El 23 les preguntamos si queda espacio el 26, 5 y 6, y qué pasa con el abono si anulan",0]};
+"56923864392":["Respondieron el 23: hay espacio el 26, 5 y 6. Se reserva con el 50%, que no devuelven, pero dejan cambiar la fecha",1]};
 /* Checklist. [título, nota, ítems [id, texto], 1 si cada unx lleva lo suyo] */
 const CHECK = [
 ["Carpa y dormir","",[["carpa","Carpa"],["estacas","Estacas y vientos, guardados con la carpa"],["sacos","2 sacos para bajo 0 °C"],["colchonetas","2 colchonetas o aislantes"],["frontales","2 linternas frontales con pilas"],["cuerda","Cuerda y pinzas para secar ropa"]]],
@@ -383,19 +383,19 @@ const ESTADO=[
 ['eq-datosvuelo','Mié 23','Revisar la reserva en LATAM','Que estén los dos vuelos, las maletas, y los datos y carnets de lxs dos','https://www.latamairlines.com/cl/es/mis-viajes','Abrir LATAM'],
 ['eq-checkin','Jue 24','Check-in del vuelo de ida','Se abre a las 13:57','https://www.latamairlines.com/cl/es/check-in','Hacer check-in'],
 ['salfa','Jue 24','Check-in del auto','Con el número de reserva y el código del correo de Salfa','https://checkin.salfa.cl/digital','Hacer check-in'],
+['n-castillo','Cuanto antes','Nordic Patagonia, sábado 26','Hay espacio. Se reserva con el 50%, que no devuelven, pero dejan cambiar la fecha','https://wa.me/56923864392','Reservar'],
+['n-tranquilo','Cuanto antes','Tiny house en Río Chirifo, domingo 27','Sigue libre, a $32.000 para lxs dos','https://wa.me/56944577259','Reservar'],
 ['n-tortelB','Cuanto antes','Decidir dónde dormir en Tortel','El camping no reserva para el 1: se llega y se avisa. Para asegurar cama, Costanera tiene cupo en compartida y privada al 23. Se paga todo por adelantado','https://wa.me/56997790187','Escribir a Costanera'],
 ['kayak','Cuanto antes','Kayak a las Capillas, lunes 28, 7:00','Hay cupo para dos, a $60.000 por persona. Si suspenden por clima y no se puede cambiar el día, devuelven el 100%','https://wa.me/56951893146','Reservar'],
 ['raftingB','Cuanto antes','Rafting en el Baker, martes 5','Hay cupo. Turnos a las 10:00, 13:00 y 16:00. Se reserva con el 20%, $16.000 por lxs dos','https://wa.me/56932207603','Reservar'],
 ['n-bertrandB','Cuanto antes','Camping Las Lengas, lunes 4','Se avisa por WhatsApp, sin abono. $25.000 el sitio','https://wa.me/56932207603','Reservar'],
+['n-castilloB2','Esta semana','Nordic Patagonia, martes 5 y miércoles 6','Hay espacio las dos noches. Se reserva con el 50%','https://wa.me/56923864392','Reservar'],
 ['jeiniB','Antes del 29','Entradas a Jeinimeni','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
 ['muertosB','Antes del 30','Bote a la Isla de los Muertos','Para el sábado 2, $36.000 por persona','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
 ['lagunasB','Antes del 31','Entradas a Lagunas Altas','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
 ['eq-checkvuelta','Mar 5','Check-in del vuelo de vuelta','Se abre a las 13:58. Hacerlo donde haya señal','https://www.latamairlines.com/cl/es/check-in','Hacer check-in']]],
 ['Esperando respuesta','espera',[
-['n-castillo','26 dic','Nordic Patagonia, Cerro Castillo','Si queda espacio y qué pasa con el abono','https://wa.me/56923864392','WhatsApp'],
-['n-tranquilo','27 dic','Río Chirifo, Río Tranquilo','Si sigue libre la tiny house y cómo se reserva','https://wa.me/56944577259','WhatsApp'],
-['cena31','31 dic','Cena de Año Nuevo','Elegimos Explora, pero dicen que están completos: pedimos lista de espera. Ñirrantal y Ada\'s siguen pedidas, sin confirmar','https://www.explora.com/servicio-de-restaurant-parque-nacional-patagonia-eng','Ver Explora'],
-['n-castilloB2','5 y 6 ene','Nordic Patagonia, Cerro Castillo','Si queda espacio las dos noches','https://wa.me/56923864392','WhatsApp']]],
+['cena31','31 dic','Cena de Año Nuevo','Elegimos Explora, pero dicen que están completos: pedimos lista de espera. Ñirrantal y Ada\'s siguen pedidas, sin confirmar','https://www.explora.com/servicio-de-restaurant-parque-nacional-patagonia-eng','Ver Explora']]],
 ['Se llega sin reservar','libre',[
 ['n-chilechicoB','28 y 29 dic','Camping El Carro, Chile Chico','$7.000 por persona, sin cocina'],
 ['n-cochraneB','30 y 31 dic','Cabañas Elizabeth, Cochrane','Reservada por teléfono'],
