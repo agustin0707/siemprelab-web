@@ -27,7 +27,7 @@ d:"Acá empieza el ripio. Si llegan cansadxs, el glaciar se puede pasar al 28 en
 {c:[19,"30 min"]},
 ["12:10","Almuerzo en Río Tranquilo","Dejar las cosas donde van a dormir y cargar bencina.",{t:"comer",m:"Puerto Río Tranquilo"}],
 {c:[52,"1 h 20"]},
-["14:35","Glaciar Exploradores, sendero Hued-Hued","El mirador al glaciar y al San Valentín. Son 2 km, una hora y media, dificultad media.",{t:"hacer",$:"~$9.000 por persona, en efectivo",m:[-46.4967,-73.1642],u:"https://parquexploradores.cl",b:"Ver el parque",q:"precio y horario. La entrada de CONAF cierra antes, a las 17:30"}],
+["14:35","Glaciar Exploradores, sendero Hued-Hued","El mirador al glaciar y al San Valentín. Son 2 km, una hora y media, dificultad media.",{t:"hacer",$:"~$9.000 por persona, en efectivo",m:[-46.4967,-73.1642],u:"https://parquexploradores.cl",b:"Ver el parque",q:"precio y horario con Parque Exploradores. Es un recinto privado: el de CONAF es otro, y recibe solo hasta las 13:00"}],
 {c:[28,"45 min"]},
 ["17:05","Cascada La Nutria","De vuelta por el valle, se ve desde el camino.",{t:"ver",m:[-46.5885,-72.8955]}],
 {c:[24,"35 min"]},
