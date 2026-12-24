@@ -386,7 +386,7 @@ const ESTADO=[
 ['salfa','Jue 24','Check-in del auto','Con el número de reserva y el código del correo de Salfa','https://checkin.salfa.cl/digital','Hacer check-in'],
 ['n-castillo','Sáb 26','Nordic Patagonia, sábado 26','Pieza compartida, reservada con el abono pagado. Quedan $22.000 lxs dos al llegar','https://wa.me/56923864392','Escribir a Nordic'],
 ['n-tranquilo','Dom 27','Camping Río Chirifo, domingo 27','$8.000 por persona, confirmado el 24. No hace falta reservar: se llega no más','https://wa.me/56944577259','Escribir a Río Chirifo'],
-['n-tortelB','Cuanto antes','Costanera Tortel, viernes 1','Pieza compartida, $50.000 lxs dos con desayuno. Ya mandaron el detalle: queda firme al pagar','https://wa.me/56997790187','Escribir a Costanera'],
+['n-tortelB','Vie 1','Costanera Tortel, viernes 1','Pieza compartida, $50.000 lxs dos con desayuno. Ya está pagada, falta que nos confirmen','https://wa.me/56997790187','Escribir a Costanera'],
 ['kayak','Lun 28','Kayak a las Capillas, lunes 28, 11:00','Pagado para lxs dos, $120.000. Si suspenden por clima y no se puede cambiar el día, devuelven el 100%','https://wa.me/56951893146','Reservar'],
 ['raftingB','Allá','Rafting en el Baker, martes 5','Lo deciden allá. Entre $37.000 y $40.000 por persona. Conviene preguntar el cupo unos días antes','https://wa.me/56932207603','Reservar'],
 ['n-bertrandB','Cuanto antes','Camping Las Lengas, lunes 4','Se avisa por WhatsApp, sin abono. $25.000 el sitio','https://wa.me/56932207603','Reservar'],
