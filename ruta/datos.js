@@ -253,7 +253,7 @@ l:[...dA("mar 29").l.slice(0,2),
 ["16:30","Guanacos desde el auto","Suelen estar en el valle, cerca del camino.",{t:"ver"}],
 {c:[28,"40 min"]},
 ["17:45","Ducha y siesta en Cochrane","",{t:"dormir"}],
-["20:00","Cena de Año Nuevo","La primera opción es Explora, en Valle Chacabuco, desde las 19:00. Por ahora dicen que están completos y pedimos lista de espera. También hay mesa pedida en Ñirrantal y Ada's, en el pueblo. Si no resulta, cocinar en la cabaña.",{t:"comer",m:"Restaurante Explora Parque Nacional Patagonia",q:"cuál abre esa noche"}]],fotos:["parque-patagonia-5","guanacos-0","bengala-0"]},
+["20:00","Cena de Año Nuevo","En la cabaña, con lo que compraron el 30.",{t:"comer"}]],fotos:["parque-patagonia-5","guanacos-0","bengala-0"]},
 {...dA("mié 30"),f:"vie 1 ene",noche:"tortelB",d:"Pasarelas con calma, para soltar las piernas.",l:[
 ["11:00","Salir de Cochrane","Es feriado: llevar comida para todo el día y el estanque lleno desde el 30.",{t:"auto"}],
 {c:[73,"1 h 45"]},
@@ -394,8 +394,6 @@ const ESTADO=[
 ['muertosB','Antes del 30','Bote a la Isla de los Muertos','Para el sábado 2, $36.000 por persona','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
 ['lagunasB','Antes del 31','Entradas a Lagunas Altas','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
 ['eq-checkvuelta','Mar 5','Check-in del vuelo de vuelta','Se abre a las 13:58. Hacerlo donde haya señal','https://www.latamairlines.com/cl/es/check-in','Hacer check-in']]],
-['Esperando respuesta','espera',[
-['cena31','31 dic','Cena de Año Nuevo','Elegimos Explora, pero dicen que están completos: pedimos lista de espera. Ñirrantal y Ada\'s siguen pedidas, sin confirmar','https://www.explora.com/servicio-de-restaurant-parque-nacional-patagonia-eng','Ver Explora']]],
 ['Se llega sin reservar','libre',[
 ['n-chilechicoB','28 y 29 dic','Kon Aiken, Chile Chico','Reservado'],
 ['n-cochraneB','30 y 31 dic','Cabañas Elizabeth, Cochrane','Reservada por teléfono'],
@@ -413,7 +411,6 @@ const LISTA = [
 ['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Hay cupo, y se reserva con el 20%','https://raftingriobaker.cl','Reservar'],
 ['n-bertrandB'],
 ['n-castilloB2'],
-['cena31','Cena de Año Nuevo, jueves 31','Explora es la primera opción, con parrilla de 19:00 a 21:00. Dicen que están completos el 31 y pedimos lista de espera','https://www.explora.com/servicio-de-restaurant-parque-nacional-patagonia-eng','Ver Explora'],
 ['jeiniB','Entradas Jeinimeni, martes 29','$5.200 por persona, sin devolución. Confirmar el horario de diciembre','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
 ['lagunasB','Entradas Lagunas Altas, jueves 31','$5.200 por persona, sin devolución. Preguntar si el 31 cierran antes','https://www.pasesparques.cl/es/parks/patagonia-chacabuco','Comprar'],
 ['tamangoB','Entradas Tamango, lunes 4','$5.500 por persona, sin devolución. Mejor cuando ya estén de vuelta en Cochrane','https://www.pasesparques.cl/es/cochrane-295/parque-nacional-patagonia-sector-tamango-3429','Comprar'],
