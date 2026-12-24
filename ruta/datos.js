@@ -360,7 +360,7 @@ const CONSULTAS = {
 "56988947540":["Respondieron el 20 de diciembre: hay espacio en las tres noches y no hace falta reservar",1],
 "56932207603":["Respondieron el 23: se reserva por WhatsApp y el camping no pide abono",1],
 "56988260064":["Respondieron el 23: $7.000 por persona, sin cocina, y se llega sin reserva",1],
-"56923864392":["Respondieron el 23: hay espacio el 26, 5 y 6. Se reserva con el 50%, que no devuelven, pero dejan cambiar la fecha",1]};
+"56923864392":["El 26 está reservado. Para el 5 y 6 tenían espacio al 23. Se reserva con el 50%, que no devuelven, pero dejan cambiar la fecha",1]};
 /* Checklist. [título, nota, ítems [id, texto], 1 si cada unx lleva lo suyo] */
 const CHECK = [
 ["Carpa y dormir","",[["carpa","Carpa"],["estacas","Estacas y vientos, guardados con la carpa"],["sacos","2 sacos para bajo 0 °C"],["colchonetas","2 colchonetas o aislantes"],["frontales","2 linternas frontales con pilas"],["cuerda","Cuerda y pinzas para secar ropa"]]],
@@ -375,7 +375,7 @@ const CHECK = [
 ["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]],
 ["Durante el viaje","",[["checkvuelta","Check-in del vuelo de vuelta, lxs dos. Abre el martes 5 a las 13:58. Hacerlo donde haya señal"],["estanque","Devolver el auto con el estanque lleno. Salfa cobra $3.500 más IVA por litro"]]]];
 /* Lo que ya reservaron: queda marcado para lxs dos */
-const FIJO={'dormir-castillo':'Nordic Patagonia, pieza compartida','dormir-tranquilo':'Camping Río Chirifo, con techo','dormir-chilechicoB':'Kon Aiken','listo-n-chilechicoB':true,'dormir-cochraneB':'Cabañas Elizabeth','listo-n-cochraneB':true,'dormir-tortelB':'Costanera Tortel, pieza compartida','dormir-ohigginsB':'Camping Tierra Paraíso','dormir-cochrane2B':'Camping Aquasol','dormir-bertrandB':'Camping Centro Las Lengas','dormir-castilloB2':'Nordic Patagonia, pieza privada'};
+const FIJO={'dormir-castillo':'Nordic Patagonia, pieza compartida','listo-n-castillo':true,'dormir-tranquilo':'Camping Río Chirifo, con techo','dormir-chilechicoB':'Kon Aiken','listo-n-chilechicoB':true,'dormir-cochraneB':'Cabañas Elizabeth','listo-n-cochraneB':true,'dormir-tortelB':'Costanera Tortel, pieza compartida','dormir-ohigginsB':'Camping Tierra Paraíso','dormir-cochrane2B':'Camping Aquasol','dormir-bertrandB':'Camping Centro Las Lengas','dormir-castilloB2':'Nordic Patagonia, pieza privada'};
 /* Estado del viaje. [clave que se marca, fecha, qué, detalle, link, botón]. Lo marcado pasa solo a "Listo". Actualizado el ESTADO_AL */
 const ESTADO_AL='jueves 24 de diciembre';
 const ESTADO=[
@@ -383,7 +383,7 @@ const ESTADO=[
 ['eq-datosvuelo','Mié 23','Revisar la reserva en LATAM','Que estén los dos vuelos, las maletas, y los datos y carnets de lxs dos','https://www.latamairlines.com/cl/es/mis-viajes','Abrir LATAM'],
 ['eq-checkin','Jue 24','Check-in del vuelo de ida','Se abre a las 13:57','https://www.latamairlines.com/cl/es/check-in','Hacer check-in'],
 ['salfa','Jue 24','Check-in del auto','Con el número de reserva y el código del correo de Salfa','https://checkin.salfa.cl/digital','Hacer check-in'],
-['n-castillo','Cuanto antes','Nordic Patagonia, sábado 26','Pieza compartida, $44.000 lxs dos. Se reserva con el 50%, que no devuelven, pero dejan cambiar la fecha','https://wa.me/56923864392','Reservar'],
+['n-castillo','Sáb 26','Nordic Patagonia, sábado 26','Pieza compartida, reservada con el abono pagado. Quedan $22.000 lxs dos al llegar','https://wa.me/56923864392','Escribir a Nordic'],
 ['n-tranquilo','Cuanto antes','Camping Río Chirifo, domingo 27','Sitio con techo, $16.000 lxs dos','https://wa.me/56944577259','Reservar'],
 ['n-tortelB','Cuanto antes','Costanera Tortel, viernes 1','Pieza compartida, $50.000 lxs dos. Se paga todo por adelantado','https://wa.me/56997790187','Escribir a Costanera'],
 ['kayak','Cuanto antes','Kayak a las Capillas, lunes 28, 7:00','Hay cupo para dos, a $60.000 por persona. Si suspenden por clima y no se puede cambiar el día, devuelven el 100%','https://wa.me/56951893146','Reservar'],
