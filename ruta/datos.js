@@ -31,7 +31,7 @@ d:"Acá empieza el ripio. Si llegan cansadxs, el glaciar se puede pasar al 28 en
 {c:[28,"45 min"]},
 ["17:05","Cascada La Nutria","De vuelta por el valle, se ve desde el camino.",{t:"ver",m:[-46.5885,-72.8955]}],
 {c:[24,"35 min"]},
-["18:00","Río Tranquilo","Acostarse temprano, que el kayak es a las 7.",{t:"dormir"}]]},
+["18:00","Río Tranquilo","Mañana el kayak es a las 11, así que se puede dormir un poco más.",{t:"dormir"}]]},
 {f:"lun 28 dic",t:"Capillas de Mármol y río Baker",de:"Río Tranquilo",a:"Cochrane",noche:"cochrane",km:137,h:"3 h 15",act:60000,tr:["T_B","B_VC","VC_CO"],g:["Puerto Río Tranquilo","Puerto Bertrand","Confluencia de los ríos Baker y Neff","Cochrane, Aysén"],fotos:["capillas-marmol-0","capillas-marmol-6","confluencia-baker-5","puerto-bertrand-3"],
 d:"El día más lindo de manejar: el lago y después el Baker, siempre al lado del camino.",l:[
 ["7:00","Kayak a las Capillas de Mármol","Tres horas con traslado, equipo y guía. A esta hora hay menos viento. No hace falta experiencia.",{t:"hacer",$:"$60.000 por persona",u:"https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/",b:"Reservar",m:"El Puesto Expediciones Puerto Río Tranquilo"}],
@@ -217,20 +217,20 @@ const COSTO = {auto:712862,comida:{cocinar:["Cocinar casi todo",12000],mitad:["M
 const dA=f=>DIAS_A.find(d=>d.f.startsWith(f));
 const DIAS_B = [dA("sáb 26"),{...dA("dom 27"),d:"Acá empieza el ripio. El glaciar va hoy sí o sí: mañana es día de manejar."},
 {f:"lun 28 dic",t:"Capillas de Mármol y Paso Las Llaves",de:"Río Tranquilo",a:"Chile Chico",noche:"chilechicoB",km:168,h:"4 h",act:60000,tr:["G_T","G_CH"],g:["Puerto Río Tranquilo","Puerto Guadal","Chile Chico"],fotos:["capillas-marmol-0","general-carrera-5","general-carrera-0"],
-d:"Kayak temprano y después la vuelta al lago por el camino más lindo.",l:[
-dA("lun 28").l[0],dA("lun 28").l[1],
+d:"Kayak a media mañana y después la vuelta al lago por el camino más lindo.",l:[
+["8:30","Desayuno largo y cargar el auto","Dejar a mano ropa que se pueda mojar y una toalla.",{t:"comer"}],
+["11:00","Kayak a las Capillas de Mármol","Ya está pagado. Tres horas con traslado, equipo y guía. No hace falta experiencia.",{t:"hacer",$:"$60.000 por persona, pagado",u:"https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/",b:"Ver el kayak",m:"El Puesto Expediciones Puerto Río Tranquilo"}],
+["14:00","Almuerzo y bencina en Río Tranquilo","Salir a más tardar a las 15:00.",{t:"comer",m:"Puerto Río Tranquilo"}],
 {c:[44,"1 h 05"]},
-["12:15","Desagüe del lago General Carrera","Donde el lago se vuelve río, junto al puente. 10 minutos.",{t:"ver",m:[-46.8443,-72.8028]}],
-{c:[18,"25 min"]},
-["12:50","Almuerzo y bencina en Puerto Guadal","",{t:"comer",m:"Puerto Guadal"}],
-{c:[49,"1 h 15"]},
-["15:05","Mirador Las Llaves","La mejor vista del camino. Parar solo en los ensanches.",{t:"ver",m:[-46.5929,-72.3317]}],
+["16:05","Desagüe del lago General Carrera","Donde el lago se vuelve río, junto al puente. 10 minutos.",{t:"ver",m:[-46.8443,-72.8028]}],
+{c:[67,"1 h 40"]},
+["17:55","Mirador Las Llaves","La mejor vista del camino. Parar solo en los ensanches.",{t:"ver",m:[-46.5929,-72.3317]}],
 {c:[21,"35 min"]},
-["15:55","Quebrada El Diablo","Un cañón angosto, se mira desde arriba.",{t:"ver",m:[-46.5676,-72.1221]}],
+["18:40","Quebrada El Diablo","Un cañón angosto, se mira desde arriba. Si van justos de hora, se salta.",{t:"ver",m:[-46.5676,-72.1221]}],
 {c:[12,"15 min"]},
-["16:20","Mirador Laguna Verde","10 minutos.",{t:"ver",m:[-46.5617,-71.9814]}],
+["19:05","Mirador Laguna Verde","10 minutos.",{t:"ver",m:[-46.5617,-71.9814]}],
 {c:[24,"25 min"]},
-["17:00","Chile Chico","Preguntar en CONAF cómo está el camino a Jeinimeni.",{t:"dormir"}]]},
+["19:45","Chile Chico","Llegan con luz. Preguntar en el camping cómo está el camino a Jeinimeni.",{t:"dormir"}]]},
 {...dA("lun 4"),f:"mar 29 dic",t:"Jeinimeni y Laguna Esmeralda",noche:"chilechicoB",d:"Lagos turquesa en medio de la estepa. Si llegan cansadxs, este es el día que se salta para descansar antes de Lagunas Altas.",
 l:dA("lun 4").l.map(x=>x[1]==="Lago Jeinimeni"?[x[0],"Trekking a Laguna Esmeralda","Parte en el lago Jeinimeni. Son 5 a 10 km ida y vuelta según hasta dónde sigan, casi planos: 2 a 4 h con almuerzo. Hay poca sombra y puede haber barro. Deja las piernas bien para el 31.",{...x[3],q:"el horario de diciembre. Venden entradas para el 29, pero solo publican el horario de enero a abril"}]:x)},
 {f:"mié 30 dic",t:"Río Baker y compras de Año Nuevo",de:"Chile Chico",a:"Cochrane",noche:"cochraneB",km:179,h:"4 h 15",act:0,tr:["G_CH","B_G","CO_B"],g:["Chile Chico","Puerto Guadal","Puerto Bertrand","Cochrane, Aysén"],fotos:["confluencia-baker-5","puerto-bertrand-3","confluencia-baker-0"],
@@ -291,7 +291,7 @@ d:"Un parque nuevo, al lado de Cochrane. Si la barcaza se atrasa el 3, este día
 ["16:00","Puerto Bertrand","Armar la carpa junto al lago y confirmar la hora del rafting.",{t:"dormir"}]]},
 {f:"mar 5 ene",t:"Rafting en el Baker",de:"Puerto Bertrand",a:"Cerro Castillo",noche:"castilloB2",km:178,h:"4 h 15",act:40000,tr:["T_B","CC_T"],g:["Puerto Bertrand","Puerto Río Tranquilo","Villa Cerro Castillo"],fotos:["rafting","general-carrera-6"],
 d:"El río más caudaloso de Chile en la mañana, y el lago de vuelta en la tarde.",l:[
-["10:00","Rafting en el río Baker","Unos 6 km con rápidos clase 3. Son 2 a 3 horas con la charla y el traje, y tiene ducha caliente.",{t:"hacer",$:"$40.000 por persona",u:"https://raftingriobaker.cl",b:"Ver y reservar",m:"Centro Las Lengas Puerto Bertrand",q:"la hora, se coordina por WhatsApp"}],
+["10:00","Rafting en el río Baker","Lo deciden allá. Unos 6 km con rápidos clase 3. Son 2 a 3 horas con la charla y el traje, y tiene ducha caliente.",{t:"hacer",$:"Entre $37.000 y $40.000 por persona",u:"https://raftingriobaker.cl",b:"Ver y reservar",m:"Centro Las Lengas Puerto Bertrand",q:"la hora, se coordina por WhatsApp"}],
 ["13:00","Almuerzo en Puerto Bertrand","",{t:"comer",m:"Puerto Bertrand"}],
 {c:[62,"1 h 30"]},
 ["15:30","Río Tranquilo, helado y bencina","Si el kayak falló el 28, hay lanchas a las Capillas desde $25.000.",{t:"comer",m:"Puerto Río Tranquilo"}],
@@ -376,7 +376,7 @@ const CHECK = [
 ["Comprar en Cochrane","Miércoles 30. El 1 es feriado y en Tortel no hay bencina.",[["cena","Cena de Año Nuevo y Canada Dry"],["colacion","Colación para Lagunas Altas"],["feriado","Comida para el viernes 1"],["bencina2","Estanque lleno"]]],
 ["Durante el viaje","",[["checkvuelta","Check-in del vuelo de vuelta, lxs dos. Abre el martes 5 a las 13:58. Hacerlo donde haya señal"],["estanque","Devolver el auto con el estanque lleno. Salfa cobra $3.500 más IVA por litro"]]]];
 /* Lo que ya reservaron: queda marcado para lxs dos */
-const FIJO={'dormir-castillo':'Nordic Patagonia, pieza compartida','listo-n-castillo':true,'listo-lagunasB':true,'dormir-tranquilo':'Camping Río Chirifo, con techo','dormir-chilechicoB':'Kon Aiken','listo-n-chilechicoB':true,'dormir-cochraneB':'Cabañas Elizabeth','listo-n-cochraneB':true,'dormir-tortelB':'Costanera Tortel, pieza compartida','dormir-ohigginsB':'Camping Tierra Paraíso','dormir-cochrane2B':'Camping Aquasol','dormir-bertrandB':'Camping Centro Las Lengas','dormir-castilloB2':'Nordic Patagonia, pieza privada'};
+const FIJO={'dormir-castillo':'Nordic Patagonia, pieza compartida','listo-n-castillo':true,'listo-lagunasB':true,'listo-kayak':true,'dormir-tranquilo':'Camping Río Chirifo, con techo','dormir-chilechicoB':'Kon Aiken','listo-n-chilechicoB':true,'dormir-cochraneB':'Cabañas Elizabeth','listo-n-cochraneB':true,'dormir-tortelB':'Costanera Tortel, pieza compartida','dormir-ohigginsB':'Camping Tierra Paraíso','dormir-cochrane2B':'Camping Aquasol','dormir-bertrandB':'Camping Centro Las Lengas','dormir-castilloB2':'Nordic Patagonia, pieza privada'};
 /* Estado del viaje. [clave que se marca, fecha, qué, detalle, link, botón]. Lo marcado pasa solo a "Listo". Actualizado el ESTADO_AL */
 const ESTADO_AL='jueves 24 de diciembre';
 const ESTADO=[
@@ -387,8 +387,8 @@ const ESTADO=[
 ['n-castillo','Sáb 26','Nordic Patagonia, sábado 26','Pieza compartida, reservada con el abono pagado. Quedan $22.000 lxs dos al llegar','https://wa.me/56923864392','Escribir a Nordic'],
 ['n-tranquilo','Dom 27','Camping Río Chirifo, domingo 27','$8.000 por persona, confirmado el 24. No hace falta reservar: se llega no más','https://wa.me/56944577259','Escribir a Río Chirifo'],
 ['n-tortelB','Cuanto antes','Costanera Tortel, viernes 1','Pieza compartida, $50.000 lxs dos con desayuno. Ya mandaron el detalle: queda firme al pagar','https://wa.me/56997790187','Escribir a Costanera'],
-['kayak','Cuanto antes','Kayak a las Capillas, lunes 28, 7:00','Hay cupo para dos, a $60.000 por persona. Si suspenden por clima y no se puede cambiar el día, devuelven el 100%','https://wa.me/56951893146','Reservar'],
-['raftingB','Cuanto antes','Rafting en el Baker, martes 5','Hay cupo. Turnos a las 10:00, 13:00 y 16:00. Se reserva con el 20%, $16.000 por lxs dos','https://wa.me/56932207603','Reservar'],
+['kayak','Lun 28','Kayak a las Capillas, lunes 28, 11:00','Pagado para lxs dos, $120.000. Si suspenden por clima y no se puede cambiar el día, devuelven el 100%','https://wa.me/56951893146','Reservar'],
+['raftingB','Allá','Rafting en el Baker, martes 5','Lo deciden allá. Entre $37.000 y $40.000 por persona. Conviene preguntar el cupo unos días antes','https://wa.me/56932207603','Reservar'],
 ['n-bertrandB','Cuanto antes','Camping Las Lengas, lunes 4','Se avisa por WhatsApp, sin abono. $25.000 el sitio','https://wa.me/56932207603','Reservar'],
 ['n-castilloB2','Esta semana','Nordic Patagonia, martes 5 y miércoles 6','Pieza privada, $110.000 las dos noches. Se reserva con el 50%','https://wa.me/56923864392','Reservar'],
 ['jeiniB','Antes del 29','Entradas a Jeinimeni','$5.200 por persona, sin devolución','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
@@ -407,9 +407,9 @@ const LISTA = [
 ['n-tranquilo'],
 ['n-tortelB'],
 ['salfa','Check-in del auto, jueves 24','Se hace 48 horas antes, con el número de reserva y el código del correo de Salfa. Dudas: 600 360 3200','https://checkin.salfa.cl/digital','Hacer check-in'],
-['kayak','Kayak Capillas, lunes 28, 7:00','$60.000 por persona. Hay cupo al 23. Si el clima no deja salir, reprograman o devuelven el 100%','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
-['muertosB','Bote a la Isla de los Muertos, sábado 2, 9:00','$36.000 por persona. Sale con 5 personas, y se anula gratis hasta 3 días antes','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
-['raftingB','Rafting en el Baker, martes 5, 10:00','$40.000 por persona, con traje, casco y traslado. Dura unas 2 horas. Hay cupo, y se reserva con el 20%','https://raftingriobaker.cl','Reservar'],
+['kayak','Kayak Capillas, lunes 28, 11:00','Pagado para lxs dos. Si el clima no deja salir, reprograman o devuelven el 100%','https://elpuestoexpediciones.cl/actividad/kayak-capillas-de-marmol/','Reservar'],
+['muertosB','Bote a la Isla de los Muertos, sábado 2, 9:00','$36.000 por persona. Se baja a la isla y se camina por pasarelas. Sale con 5 personas, y se anula gratis hasta 3 días antes','https://www.nomades.com/caleta-tortel/isla-de-los-muertos-id2441','Reservar'],
+['raftingB','Rafting en el Baker, martes 5, 10:00','Lo deciden allá. Entre $37.000 y $40.000 por persona, con traje y casco. Dura unas 2 horas','https://raftingriobaker.cl','Reservar'],
 ['n-bertrandB'],
 ['n-castilloB2'],
 ['jeiniB','Entradas Jeinimeni, martes 29','$5.200 por persona, sin devolución. Confirmar el horario de diciembre','https://www.pasesparques.cl/es/parks/patagonia-jeinimeni','Comprar'],
